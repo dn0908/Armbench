@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot-Arm Design Benchmark</title>
+<meta name="description" content="A matched-budget benchmark of Bayesian optimization, surrogate-assisted evolution and LLM designers for robot-arm design in MuJoCo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+/* VOICE: a research project page, calm and exact, like a good paper's companion site.
+   IDEA: an engineering report page; each result is a figure you can operate.
+   PICTURE: the MuJoCo arm reaching its targets, at the top.
+   COLOUR/TYPE: white ground, ink #141a24, blue #2a6fdb for model-based, grey #555 for the GA, red #c0392b for worse; Source Serif 4 titles, Inter text.
+   LAYOUT: one 1040px column, figures full width, controls above each chart. */
+:root{color-scheme:light;--bg:#fff;--ink:#141a24;--mute:#5a6372;--line:#e2e6ec;--soft:#f5f7fa;--blue:#2a6fdb;--dblue:#1f3f8f;--lblue:#7fb0f0;--grey:#555;--red:#c0392b;--purple:#6a3d9a;--green:#1e8e4e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.6vw,48px)}
+h2{font-size:clamp(24px,3vw,32px);margin:0 0 10px}
+h3{font-size:18px;margin:26px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--dblue)}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+img,video{max-width:100%;display:block;border-radius:6px}
+.take{background:var(--soft);border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+button.chip{font:inherit;font-size:14px;padding:8px 14px;min-height:40px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button.chip[aria-pressed=true]{background:var(--dblue);border-color:var(--dblue);color:#fff}
+button.chip:focus-visible,a.btn:focus-visible{outline:3px solid var(--lblue);outline-offset:2px}
+.fig{position:relative;width:100%}
+.fig svg{width:100%;height:100%;display:block}
+.small{font-size:13px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:44px 0 30px}
+.kicker{font-size:14px;color:var(--mute);margin-bottom:12px}
+.authors{margin:14px 0 2px;font-size:17px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 24px}
+a.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;min-height:44px;border-radius:24px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+a.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.tldr{font-size:18px;line-height:1.55}
+.tldr b{color:var(--dblue)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="wrap">
+  <div class="kicker">MIT 2.156 · AI and ML for Engineering Design · Final project, December 2026</div>
+  <h1>A Matched-Budget Benchmark of Bayesian Optimization, Surrogate-Assisted Evolution and LLM Designers for Robot-Arm Design</h1>
+  <div class="authors">Diana Nam</div>
+  <div class="small">Massachusetts Institute of Technology</div>
+  <nav class="links" aria-label="Project links">
+    <a class="btn" href="assets/paper.pdf">Paper (PDF)</a>
+    <a class="btn alt" data-repo="" href="#code">Code</a>
+    <a class="btn alt" data-repo="/releases" href="#code">Dataset (raw runs)</a>
+    <a class="btn alt" href="demo/">Interactive demo</a>
+    <a class="btn alt" href="demo/viewer3d/">3D viewer</a>
+    <a class="btn alt" href="#cite">BibTeX</a>
+  </nav>
+  <div class="hero">
+    <video src="assets/arm_demo.mp4" poster="assets/hero.jpg" autoplay muted loop playsinline controls aria-label="MuJoCo simulation of a designed arm carrying 1 kg through its targets"></video>
+    <div>
+      <p class="tldr">Every candidate arm costs one physics simulation. With the <b>same number of simulations</b>, when does a learned surrogate (Bayesian optimisation) beat a well-tuned genetic algorithm, and when does it only add overhead?</p>
+      <p class="tldr" style="font-size:16px">Short answer: only on small, smooth design spaces with simulators slower than about a second. On 22 variables, plain BO loses until feasibility is modelled separately.</p>
+    </div>
+  </div>
+</header>
+
+<section class="wrap" id="abstract">
+  <h2>Abstract</h2>
+  <p>Which search method should an engineer use when every design costs a simulation, and how far can it be trusted? We compare random search, a tuned genetic algorithm (GA), Bayesian optimisation (BO) and a surrogate-assisted GA under equal simulation budgets on four MuJoCo robot-arm sizing tasks with 5 to 22 variables. BO beats the GA only on the 5-variable task, and saves wall-clock only when a simulation costs over about 1 s. On the 22-variable task off-the-shelf BO is worse than the GA; fitting its surrogate on valid designs only cut its gap by 47% and put it ahead of the GA. The surrogate-assisted GA was never worse. Surrogate fronts kept only 62–73% of their predicted quality on the 12-variable task, and weighted conformal intervals regained coverage partly by becoming unbounded. In an exploratory study, three LLM-based AI agents gave strong first designs, but only one improved from feedback.</p>
+</section>
+
+<section class="wrap" id="overview">
+  <h2>The problem in one picture</h2>
+  <img src="assets/overview.jpg" alt="A found arm in MuJoCo next to the loop: propose a design, simulate it, score three objectives, choose the next design" loading="lazy" width="1800" height="678">
+  <h3>What a design is</h3>
+  <img src="assets/anatomy.jpg" alt="Labelled render of an easy-task arm: base position, three link lengths, tube width, 1 kg payload, tip sag" loading="lazy" width="1800" height="494">
+  <p class="cap">Easy task: five numbers set the base position, three link lengths and the tube width. Objectives, all minimised: share of 30 targets missed, peak joint torque on a 1 kg reaching tour, and tip sag.</p>
+  <h3>Four tasks</h3>
+  <img src="assets/tasks.jpg" alt="Design variables, reaching 30 targets, holding 1 kg level, and the medium task with an obstacle" loading="lazy" width="1400" height="300">
+  <div class="scroll" style="margin-top:12px"><table>
+    <thead><tr><th>Task</th><th>Variables</th><th>Adds</th><th style="text-align:right">ms per sim</th></tr></thead>
+    <tbody>
+      <tr><td>Easy</td><td>5</td><td>planar, 3 links</td><td style="text-align:right">61</td></tr>
+      <tr><td>Medium</td><td>12</td><td>2–5 links, obstacle</td><td style="text-align:right">73</td></tr>
+      <tr><td>Spatial</td><td>22</td><td>3D joints, wrist</td><td style="text-align:right">66</td></tr>
+      <tr><td>Gripper</td><td>arm + gripper</td><td>noisy grasps (8 trials per design)</td><td style="text-align:right">138</td></tr>
+    </tbody></table></div>
+  <h3>Protocol</h3>
+  <p>Methods: random search, tuned NSGA-II (48 configurations per task), GP-BO (ParEGO), surrogate-assisted NSGA-II (SA-NSGA-II), BoTorch qLogNEHVI with q=1 and q=5, and three AI agents. Every method gets the same budget of true simulations from a shared Latin-hypercube start and the same penalty for invalid designs. Tuning used seeds 100–104; results are on 10 held-out seeds, Wilcoxon tests with Holm correction against the tuned GA. Hypervolume (HV) gap is measured to a pooled reference front; lower is better.</p>
+</section>
+
+<section class="wrap" id="regime">
+  <h2>1 · Which method wins, by task and budget</h2>
+  <p>Each cell names the method with the lowest mean HV gap and its difference from the tuned GA (negative = better). * = Holm-significant. Red text: a method significantly worse than the GA. Gripper row: fronts re-measured with 64 trials per design.</p>
+  <div class="scroll"><table id="regime-t" class="regime"></table></div>
+  <div class="take">Model-based search clearly beats the tuned GA only on the 5-variable task. On 22 variables, GP-based methods are significantly worse.</div>
+</section>
+
+<section class="wrap" id="curves">
+  <h2>2 · Watch the gap close, simulation by simulation</h2>
+  <div class="ctl" id="cv-tabs" role="group" aria-label="Task"></div>
+  <div class="fig" id="cv-fig" style="height:360px"></div>
+  <p class="cap">HV gap versus simulations, mean and 95% band over 10 seeds. Dashed vertical line: end of the shared Latin-hypercube start.</p>
+  <div class="take" id="cv-take"></div>
+</section>
+
+<section class="wrap" id="cost">
+  <h2>3 · Is it worth it? Counting computing time</h2>
+  <p>BoTorch needs fewer simulations but computes for seconds before each one. Drag the slider to set the cost of one simulation; bars show the wall-clock each method needs to reach the tuned GA's quality after 200 simulations (overhead + simulations needed × cost).</p>
+  <div class="ctl" id="xo-tabs" role="group" aria-label="Task"></div>
+  <label for="xo-s" class="small">Seconds per simulation: <b id="xo-v">0.1 s</b></label>
+  <input id="xo-s" type="range" min="-3" max="3" step="0.05" value="-1" style="width:100%;height:32px" aria-label="Seconds per simulation (log scale)">
+  <div id="xo-bars"></div>
+  <div class="take" id="xo-take"></div>
+</section>
+
+<section class="wrap" id="why">
+  <h2>4 · Why BO fails on 22 variables, and a fix</h2>
+  <img src="assets/why.jpg" alt="BoTorch's advantage over the GA against GP held-out error; spatial's error drops from 0.25 to 0.07 when invalid designs are excluded" loading="lazy" width="1800" height="765">
+  <p class="cap">BoTorch's edge is largest where a GP predicts well. Spatial's large GP error is mostly the cliff at invalid designs, which get a penalty score.</p>
+  <h3>Modelling feasibility separately</h3>
+  <p>A GP classifier weights the acquisition, and the objective GPs are fitted on valid designs only. Choose a budget:</p>
+  <div class="ctl" id="fe-tabs" role="group" aria-label="Budget"></div>
+  <div class="fig" id="fe-fig" style="height:300px"></div>
+  <p class="cap">Spatial task, HV gap (lower is better), mean and 95% CI. 10 seeds; trust-region version 5 seeds (exploratory).</p>
+  <div class="take">At 200 simulations the gap fell from 0.230 to 0.123 (better on 10/10 seeds) and moved BoTorch ahead of the GA (8/10 seeds). Without the classifier, 2 of 10 seeds stalled on invalid designs.</div>
+</section>
+
+<section class="wrap" id="trust">
+  <h2>5 · How far can a surrogate be trusted?</h2>
+  <p>Coverage of nominal 90% intervals on random held-out designs and on the designs each optimiser chose (200 training designs, 10 seeds).</p>
+  <div class="ctl" id="c3-tabs" role="group" aria-label="Task and model"></div>
+  <div class="fig" id="c3-fig" style="height:320px"></div>
+  <p class="cap" id="c3-cap"></p>
+  <div class="take">The raw deep ensemble is over-confident (0.50–0.61 coverage). Conformal intervals restore about 90%, but on medium 14–20% of weighted intervals are unbounded: a signal to re-simulate, not a tight error bar. Fronts chosen on the surrogate kept only 62–73% of their predicted HV on medium.</div>
+</section>
+
+<section class="wrap" id="agents">
+  <h2>6 · Can AI agents design arms? <span class="small" style="font-family:Inter">exploratory</span></h2>
+  <p>Round-1 designs from three off-the-shelf AI agents for the easy task, 20 designs each, scored in MuJoCo. "Physics given" names the robot-arm problem; "removed" anonymises the variables. 3 runs per condition; settings not controlled, so not exactly replicable.</p>
+  <div class="fig" id="ai-fig" style="height:300px"></div>
+  <div class="take">With the physics named, Gemini (0.92) and Claude (0.85) start well above random designs (0.66). Without it, all fall to random level. Only one agent improved from feedback: useful as a first guess, not as the optimiser.</div>
+</section>
+
+<section class="wrap" id="arms">
+  <h2>7 · What the search returns: real arms</h2>
+  <img src="assets/tradeoff.jpg" alt="Three arms from the same BoTorch front: reach everything, compromise, least torque" loading="lazy" width="1800" height="710">
+  <p class="cap">Three arms from BoTorch's front on the easy task (green = reached, red = missed). Longer links reach more targets but need more torque and sag more.</p>
+  <h3>Explore them in 3D</h3>
+  <p>The <a href="demo/viewer3d/">3D viewer</a> replays MuJoCo states of saved designs in your browser (rotate, zoom, scrub). The <a href="demo/">interactive demo</a> lets you watch two methods search side by side.</p>
+</section>
+
+<section class="wrap" id="guide">
+  <h2>8 · Which method should a designer use?</h2>
+  <img src="assets/decision.jpg" alt="Decision chart from design space to recommended method, with AI agents as a starting point on any branch" loading="lazy" width="1540" height="840">
+  <div class="take">Default to a surrogate-assisted GA. Use BoTorch for small, smooth design spaces with simulations over a second, and model feasibility separately instead of penalising invalid designs.</div>
+</section>
+
+<section class="wrap" id="limits">
+  <h2>Limitations</h2>
+  <p>Quasi-static sizing of serial arms with fixed inverse kinematics and trajectory; beam-model sag not validated on hardware; four tasks analysed on one instance each; the reference front is pooled from the methods studied; BO used off the shelf, and the GA had more tuning; wall-clock from one isolated run per cell on one GPU machine; the AI-agent study is exploratory (3 runs per condition).</p>
+</section>
+
+<section class="wrap" id="code">
+  <h2>Code and data</h2>
+  <p>The repository holds the four tasks, all methods, configs, the frozen protocol, the scripts behind every figure, and summary CSVs. Raw per-run files are attached to the GitHub release.</p>
+  <p><a data-repo="" href="#code">Repository</a> · <a data-repo="/releases" href="#code">Release with raw runs</a> · <a href="assets/paper.pdf">Paper (PDF)</a></p>
+</section>
+
+<section class="wrap" id="cite">
+  <h2>BibTeX</h2>
+  <div style="position:relative"><pre id="bib" style="background:var(--soft);padding:16px;border-radius:6px;overflow-x:auto;font-size:13px">@misc{nam2026robotarm,
+  title  = {A Matched-Budget Benchmark of Bayesian Optimization, Surrogate-Assisted
+            Evolution and LLM Designers for Robot-Arm Design},
+  author = {Nam, Diana},
+  year   = {2026},
+  note   = {MIT 2.156 final project}
+}</pre><button class="chip" id="bib-copy" style="position:absolute;top:8px;right:8px">Copy</button></div>
+</section>
+
+<footer class="wrap small" style="padding:24px 0 48px;border-top:1px solid var(--line)">Diana Nam · MIT 2.156, Fall 2026. Figures and numbers are from the paper's results (10 test seeds); no new experiments were run for this page.</footer>
+
+<script src="data/site_data.js"></script>
+<script>
+{
+// ---- configuration: set your repository URL here ----
+const REPO = "https://github.com/dn0908/Armbench";
+document.querySelectorAll("[data-repo]").forEach(a => { a.href = REPO + a.dataset.repo; });
+
+const S = window.SITE, NS = "http://www.w3.org/2000/svg";
+const COL = {ga:"#555555", botorch:"#1f3f8f", sansga:"#7fb0f0", feas:"#2a6fdb", tr:"#6a3d9a", validonly:"#9cc3ee", random:"#aaaaaa"};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function tabs(id, items, cur, on){ const el=document.getElementById(id); el.innerHTML=items.map(([k,l])=>`<button class="chip" data-k="${esc(k)}" aria-pressed="${k===cur}">${esc(l)}</button>`).join("");
+  el.onclick=e=>{const b=e.target.closest("button"); if(!b)return; el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); on(b.dataset.k);}; }
+function svgOf(fig){ const W=fig.clientWidth, H=fig.clientHeight; return {W,H,narrow:W<520}; }
+const nice = v => Math.abs(v) < 1 ? v.toFixed(2) : v.toFixed(1);
+
+// ---- 1. regime table ----
+const REG = [["easy (5)",[["BoTorch q=1","−0.084*",1],["BoTorch q=5","−0.062*",1],["BoTorch q=5","−0.049*",1],["BoTorch q=1","−0.040*",1]]],
+ ["medium (12)",[["SA-NSGA-II","−0.032 n.s.",0],["BoTorch q=1","−0.023 n.s.",0],["BoTorch q=1","−0.006 n.s.",0],["BoTorch q=1","−0.008 n.s.",0,"worse: GP-BO +0.031*"]]],
+ ["spatial (22)",[["SA-NSGA-II","−0.003 n.s.",0],["SA-NSGA-II","−0.033 n.s.",0,"worse: GP-BO +0.043*"],["SA-NSGA-II","−0.003 n.s.",0,"worse: GP-BO +0.103*"],["SA-NSGA-II","−0.004 n.s.",0,"worse: GP-BO +0.145*"]]],
+ ["gripper (k=64)",[["SA-NSGA-II","−0.061*",1],["SA-NSGA-II","−0.040 n.s.",0],["BoTorch q=5","−0.005 n.s.",0],["random search best","",2]]]];
+const bg = ["#e3edfb","#a9c8f2","#f4cfc9"];
+document.getElementById("regime-t").innerHTML = "<thead><tr><th>Task</th>"+[50,100,200,500].map(b=>`<th>${b} sims</th>`).join("")+"</tr></thead><tbody>"+
+  REG.map(([t,cells])=>`<tr><th>${esc(t)}</th>`+cells.map(c=>`<td style="background:${bg[c[2]]}"><b>${esc(c[0])}</b><br>${esc(c[1])}${c[3]?`<br><span style="color:var(--red)">${esc(c[3])}</span>`:""}</td>`).join("")+"</tr>").join("")+"</tbody>";
+
+// ---- 2. curves ----
+const TASKN = {easy_mj:"Easy (5)", medium_mj:"Medium (12)", spatial:"Spatial (22)"};
+const TAKE = {easy_mj:"Easy: BoTorch beats the tuned GA at every budget (10 of 10 seeds) and reaches the GA's 200-simulation quality after about 63 simulations.",
+  medium_mj:"Medium: no method beats the tuned GA significantly; BoTorch's small lead (0.118 vs 0.124 at 200) is within noise.",
+  spatial:"Spatial: plain BoTorch is worse than the tuned GA (0.230 vs 0.170 at 200); with a feasibility model it is better (0.123)."};
+let cvTask = "easy_mj";
+function drawCurves(){
+  const fig=document.getElementById("cv-fig"), {W,H,narrow}=svgOf(fig), M={l:52,r:narrow?10:150,t:12,b:40}, iw=W-M.l-M.r, ih=H-M.t-M.b;
+  const ms = S.curves[cvTask]; let ymax=0; Object.values(ms).forEach(m=>m.hi.forEach(v=>{if(v>ymax)ymax=v;})); ymax=Math.min(ymax*1.05, 0.8);
+  const X=i=>M.l+iw*i/199, Y=v=>M.t+ih*(1-v/ymax);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="HV gap versus simulations for ${esc(TASKN[cvTask])}">`;
+  for(let k=0;k<=4;k++){const v=ymax*k/4; s+=`<line x1="${M.l}" x2="${W-M.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eceff3"/><text x="${M.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#5a6372">${v.toFixed(2)}</text>`;}
+  [1,50,100,150,200].forEach(n=>{s+=`<text x="${X(n-1)}" y="${H-M.b+18}" text-anchor="middle" font-size="12" fill="#5a6372">${n}</text>`;});
+  s+=`<text x="${M.l+iw/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="#5a6372">simulations</text>`;
+  s+=`<text transform="translate(13 ${M.t+ih/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="#5a6372">HV gap</text>`;
+  s+=`<line x1="${X(44)}" x2="${X(44)}" y1="${M.t}" y2="${M.t+ih}" stroke="#999" stroke-dasharray="3 3"/>`;
+  const ends=[];
+  Object.entries(ms).forEach(([k,m])=>{const c=COL[k]||"#333";
+    let band="M"+m.hi.map((v,i)=>`${X(i)},${Y(v)}`).join("L")+"L"+m.lo.map((v,i)=>`${X(i)},${Y(v)}`).reverse().join("L")+"Z";
+    s+=`<path d="${band}" fill="${c}" opacity=".13"/>`;
+    s+=`<path d="M${m.mean.map((v,i)=>`${X(i)},${Y(v)}`).join("L")}" fill="none" stroke="${c}" stroke-width="2.2" ${k==="botorch"?'stroke-dasharray="6 3"':""}/>`;
+    ends.push([Y(m.mean[199]), k==="feas"?"BoTorch + feasibility":m.label, c, m.mean[199]]);});
+  if(!narrow){ ends.sort((a,b)=>a[0]-b[0]); let last=-99; ends.forEach(e=>{let y=Math.max(e[0],last+16); last=y; s+=`<text x="${W-M.r+8}" y="${y+4}" font-size="12" fill="${e[2]}" font-weight="600">${esc(e[1])} ${e[3].toFixed(3)}</text>`;}); }
+  s+="</svg>"; fig.innerHTML=s;
+  if(narrow){ fig.insertAdjacentHTML("beforeend", `<div class="small" style="margin-top:4px">`+Object.entries(ms).map(([k,m])=>`<span style="color:${COL[k]};font-weight:600">■ ${esc(k==="feas"?"BoTorch + feasibility":m.label)}</span>`).join(" · ")+"</div>"); }
+  document.getElementById("cv-take").textContent = TAKE[cvTask];
+}
+tabs("cv-tabs", Object.entries(TASKN), cvTask, k=>{cvTask=k; drawCurves();});
+
+// ---- 3. crossover ----
+let xoTask="easy_mj";
+function fmt(sec){ if(sec<1) return (sec*1000).toFixed(0)+" ms"; if(sec<120) return sec.toFixed(1)+" s"; if(sec<7200) return (sec/60).toFixed(1)+" min"; if(sec<172800) return (sec/3600).toFixed(1)+" h"; return (sec/86400).toFixed(1)+" days"; }
+function drawXO(){
+  const c=Math.pow(10, +document.getElementById("xo-s").value); document.getElementById("xo-v").textContent=fmt(c);
+  const rows=S.crossover.filter(r=>r.task===xoTask); const ga=rows[0].overhead_ga;
+  const ms=[["tuned GA",200,ga,"#555555"],["BoTorch q=1",null,null,"#1f3f8f"],["BoTorch q=5",null,null,"#2a6fdb"],["GP-BO",null,null,"#5f97e3"],["SA-NSGA-II",null,null,"#7fb0f0"]];
+  const out=ms.map(([n,nn,ov,col])=>{ if(n!=="tuned GA"){const r=rows.find(x=>x.method===n); if(!r||r.n==null) return {n,col,never:true}; nn=r.n; ov=r.overhead;} return {n,col,t:ov+nn*c}; });
+  const fin=out.filter(o=>!o.never), best=fin.reduce((a,b)=>a.t<b.t?a:b), mx=Math.max(...fin.map(o=>o.t));
+  const lg=v=>Math.log10(v), lo=lg(Math.min(...fin.map(o=>o.t)))-0.3, hi=lg(mx)+0.1;
+  document.getElementById("xo-bars").innerHTML = out.map(o=>o.never?`<div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;margin:6px 0"><span class="small">${esc(o.n)}</span><span class="small" style="color:var(--red)">never reaches the GA's quality in 200 simulations</span></div>`:
+    `<div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;margin:6px 0"><span class="small">${esc(o.n)}</span><div style="display:flex;align-items:center;gap:8px"><div style="height:22px;border-radius:3px;background:${o.col};width:${Math.max(2,100*(lg(o.t)-lo)/(hi-lo))}%;${o===best?"outline:2px solid #141a24":""}"></div><span class="small" style="white-space:nowrap">${fmt(o.t)}${o===best?" · fastest":""}</span></div></div>`).join("") + `<div class="small">Bar length on a log scale.</div>`;
+  const bt=out.find(o=>o.n==="BoTorch q=1"), gaT=out[0].t;
+  document.getElementById("xo-take").textContent = bt.never ? `${TASKN[xoTask]}: BoTorch never reaches the tuned GA's 200-simulation quality, so it never pays off here. Fastest at ${fmt(c)} per simulation: ${best.n}.`
+    : `At ${fmt(c)} per simulation BoTorch q=1 needs ${fmt(bt.t)} vs ${fmt(gaT)} for the tuned GA. Fastest: ${best.n}. BoTorch q=1 pays off above about ${fmt(rows.find(x=>x.method==="BoTorch q=1").cstar)} per simulation.`;
+}
+tabs("xo-tabs", Object.entries(TASKN), xoTask, k=>{xoTask=k; drawXO();});
+document.getElementById("xo-s").oninput = drawXO;
+
+// ---- 4. feasibility bars ----
+let feB="gap200";
+const FE=[["botorch","BoTorch (original)","BoTorch"],["ga","Tuned GA","Tuned GA"],["validonly","Valid-only GPs, no classifier","Valid-only"],["feas","Feasibility model","Feasibility"],["tr","+ trust region (n=5)","+ trust reg."]];
+function hbars(fig, rows, xmax, fmtv){ // rows: [label, mean, ci, colour]
+  const {W,narrow}=svgOf(fig), L=narrow?96:230, R=60, bh=34, H=rows.length*bh+30, iw=W-L-R, X=v=>L+iw*v/xmax;
+  let s=`<svg viewBox="0 0 ${W} ${H}" style="height:${H}px">`;
+  for(let k=0;k<=4;k++){const v=xmax*k/4; s+=`<line x1="${X(v)}" x2="${X(v)}" y1="0" y2="${rows.length*bh}" stroke="#eceff3"/><text x="${X(v)}" y="${rows.length*bh+16}" text-anchor="middle" font-size="12" fill="#5a6372">${fmtv(v)}</text>`;}
+  rows.forEach(([lab,m,ci,c],i)=>{const y=i*bh+6; s+=`<text x="${L-8}" y="${y+15}" text-anchor="end" font-size="${narrow?11:13}" fill="#141a24">${esc(lab)}</text><rect x="${L}" y="${y}" width="${X(m)-L}" height="${bh-14}" fill="${c}" rx="3"/><line x1="${X(m-ci)}" x2="${X(m+ci)}" y1="${y+10}" y2="${y+10}" stroke="#141a24"/><text x="${X(m+ci)+6}" y="${y+15}" font-size="12" fill="#141a24">${m.toFixed(3)}</text>`;});
+  fig.style.height=H+"px"; fig.innerHTML=s+"</svg>"; }
+function drawFE(){ const nr=document.getElementById("fe-fig").clientWidth<520; hbars(document.getElementById("fe-fig"), FE.map(([k,l,sl])=>[nr?sl:l, S.feas[k][feB][0], S.feas[k][feB][1], COL[k]]), 0.32, v=>v.toFixed(2)); }
+tabs("fe-tabs", [["gap50","50 simulations"],["gap100","100"],["gap200","200"]], feB, k=>{feB=k; drawFE();});
+
+// ---- 5. C3 coverage, axis starts at 0.4 (broken) ----
+let c3K="medium_mj|GP";
+function drawC3(){
+  const fig=document.getElementById("c3-fig"), {W,H,narrow}=svgOf(fig), M={l:46,r:8,t:10,b:46}, iw=W-M.l-M.r, ih=H-M.t-M.b, rows=S.c3[c3K], lo=c3K.endsWith("GP")?0.75:0.4;
+  const Y=v=>M.t+ih*(1-(Math.max(v,lo)-lo)/(1-lo)), gw=iw/rows.length, bw=gw/4.2, rc=c3K.endsWith("GP")?"#2a6fdb":"#c0392b";
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Coverage of 90% intervals">`;
+  const step=lo===0.75?0.05:0.1; for(let v=lo; v<=1.0001; v+=step){ s+=`<line x1="${M.l}" x2="${W-M.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eceff3"/><text x="${M.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#5a6372">${v.toFixed(2)}</text>`; }
+  s+=`<line x1="${M.l}" x2="${W-M.r}" y1="${Y(0.9)}" y2="${Y(0.9)}" stroke="#141a24" stroke-dasharray="3 3"/>`;
+  s+=`<path d="M${M.l-6},${M.t+ih-4} l12,-6 M${M.l-6},${M.t+ih+2} l12,-6" stroke="#141a24"/>`;
+  rows.forEach((r,i)=>{ const x0=M.l+i*gw+gw*0.12; [["raw",rc],["split","#a6a6a6"],["wtd","#2b2b2b"]].forEach(([k,c],j)=>{ const v=r[k]; if(!v) return; const x=x0+j*bw*1.05;
+      s+=`<rect x="${x}" y="${Y(v[0])}" width="${bw}" height="${M.t+ih-Y(v[0])}" fill="${c}"><title>${esc(r.opt)} · ${k}: ${v[0].toFixed(3)} ± ${v[1].toFixed(3)}</title></rect><line x1="${x+bw/2}" x2="${x+bw/2}" y1="${Y(v[0]+v[1])}" y2="${Y(v[0]-v[1])}" stroke="#141a24"/>`; });
+    s+=`<text x="${M.l+i*gw+gw/2}" y="${H-M.b+16}" text-anchor="middle" font-size="${narrow?10:12}" fill="#141a24">${esc(narrow?r.opt.replace("BoTorch ","BT ").replace("SA-NSGA-II","SA-GA").replace("tuned ",""):r.opt)}</text>`; });
+  s+=`<g font-size="12" fill="#5a6372"><rect x="${M.l}" y="${H-18}" width="10" height="10" fill="${rc}"/><text x="${M.l+14}" y="${H-9}">raw</text><rect x="${M.l+56}" y="${H-18}" width="10" height="10" fill="#a6a6a6"/><text x="${M.l+70}" y="${H-9}">split conformal</text><rect x="${M.l+180}" y="${H-18}" width="10" height="10" fill="#2b2b2b"/><text x="${M.l+194}" y="${H-9}">weighted conformal</text></g>`;
+  fig.innerHTML=s+"</svg>";
+  document.getElementById("c3-cap").textContent = `Axis starts at ${lo} (broken) to show differences near the 0.9 target (dashed). Hover a bar for its value ± 95% CI.`;
+}
+tabs("c3-tabs", [["easy_mj|GP","Easy · GP"],["medium_mj|GP","Medium · GP"],["easy_mj|DeepEnsemble","Easy · deep ensemble"],["medium_mj|DeepEnsemble","Medium · deep ensemble"]], c3K, k=>{c3K=k; drawC3();});
+
+// ---- 6. AI agents dot plot ----
+function drawAI(){
+  const fig=document.getElementById("ai-fig"), {W,narrow}=svgOf(fig), L=narrow?100:170, R=16, rh=40, rowsK=[["claude","named"],["claude","obfuscated"],["gpt","named"],["gpt","obfuscated"],["gemini","named"],["gemini","obfuscated"]];
+  const NAMES={claude:"Claude",gpt:"GPT",gemini:"Gemini"}, H=rowsK.length*rh+34, x0=0.55, x1=1.0, X=v=>L+(W-L-R)*(v-x0)/(x1-x0), rnd=S.llm.random;
+  let s=`<svg viewBox="0 0 ${W} ${H}" style="height:${H}px" role="img" aria-label="Round-1 hypervolume per AI agent run">`;
+  s+=`<rect x="${X(rnd.mean-rnd.ci95)}" y="0" width="${X(rnd.mean+rnd.ci95)-X(rnd.mean-rnd.ci95)}" height="${rowsK.length*rh}" fill="#eee"/><line x1="${X(rnd.mean)}" x2="${X(rnd.mean)}" y1="0" y2="${rowsK.length*rh}" stroke="#777"/><text x="${X(rnd.mean)+4}" y="12" font-size="11" fill="#5a6372">random</text>`;
+  [0.6,0.7,0.8,0.9,1.0].forEach(v=>{s+=`<text x="${X(v)}" y="${rowsK.length*rh+16}" text-anchor="middle" font-size="12" fill="#5a6372">${v.toFixed(1)}</text>`;});
+  s+=`<text x="${L+(W-L-R)/2}" y="${H-2}" text-anchor="middle" font-size="12" fill="#5a6372">hypervolume of 20 designs (higher is better)</text>`;
+  rowsK.forEach(([a,p],i)=>{ const runs=S.llm.runs.filter(r=>r.agent===a&&r.physics===p), y=i*rh+rh/2, mean=runs.reduce((t,r)=>t+r.hv,0)/runs.length;
+    s+=`<line x1="${L}" x2="${W-R}" y1="${(i+1)*rh}" y2="${(i+1)*rh}" stroke="#eceff3"/><text x="${L-8}" y="${y}" text-anchor="end" font-size="${narrow?11:13}" fill="#141a24">${NAMES[a]} ${narrow?(p==="named"?"+ physics":"− physics"):(p==="named"?"(physics)":"(no physics)")}</text><text x="${L-8}" y="${y+14}" text-anchor="end" font-size="11" fill="#5a6372">mean ${mean.toFixed(2)}</text>`;
+    runs.forEach(r=>{s+=`<circle cx="${X(r.hv)}" cy="${y}" r="6" fill="${r.hv>rnd.mean+rnd.ci95?"#1f3f8f":"#c0392b"}"><title>${NAMES[a]}, run ${r.rep}: ${r.hv.toFixed(3)}</title></circle>`;}); });
+  fig.style.height=H+"px"; fig.innerHTML=s+"</svg>";
+}
+
+// ---- BibTeX copy ----
+document.getElementById("bib-copy").onclick = async function(){ try{ await navigator.clipboard.writeText(document.getElementById("bib").textContent); this.textContent="Copied"; }catch(e){ this.textContent="Select and copy"; } };
+
+const all=()=>{drawCurves(); drawXO(); drawFE(); drawC3(); drawAI();};
+all(); let rt; const ro=new ResizeObserver(()=>{clearTimeout(rt); rt=setTimeout(all,80);}); ro.observe(document.body);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When does model-based search pay off for robot-arm design?</title>
+<style>
+:root{--ink:#1a1d23;--mute:#586070;--line:#dfe3ea;--bg:#fff;--soft:#f5f7fa;--blue:#0b3d91;--blue2:#4f8fd8;--grey:#4d4d4d;--red:#c0392b;--green:#1e8e4e;--amber:#b86e00}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+header{padding:20px 16px 8px;max-width:1040px;margin:0 auto}
+h1{font-size:clamp(22px,4.6vw,34px);line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+.by{color:var(--mute);font-size:14px}
+.lede{margin:10px 0 0;color:var(--ink);font-size:16px}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav div{max-width:1040px;margin:0 auto;padding:8px 16px;display:flex;gap:8px;overflow-x:auto;white-space:nowrap}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff}
+nav a:active{background:var(--soft)}
+main{max-width:1040px;margin:0 auto;padding:0 16px 48px}
+section{padding:28px 0 8px;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+h2{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.take{margin:12px 0 0;padding:10px 12px;background:var(--soft);border-left:4px solid var(--blue);border-radius:4px;font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:8px 0 12px}
+.ctl label{max-width:100%;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px}
+select,button{max-width:100%;font:inherit;font-size:15px;padding:8px 12px;border:1px solid #c9cfda;border-radius:8px;background:#fff;color:var(--ink);min-height:40px}
+button{cursor:pointer}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff;min-width:88px}
+button.chip{border-radius:999px;padding:8px 14px}
+button.chip[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+input[type=range]{width:100%;min-height:32px;accent-color:var(--blue)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+.card h3{margin:0 0 4px;font-size:15px;display:flex;align-items:center;gap:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px}
+canvas{width:100%;display:block;touch-action:pan-y}
+canvas.touch{touch-action:none}
+.cap{font-size:12px;color:var(--mute);margin:4px 0 0}
+.readout{font-size:14px;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--mute)}
+.q{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:#fff}
+.q h3{margin:0 0 8px;font-size:16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.rec{border:2px solid var(--blue);border-radius:10px;padding:14px;margin:12px 0;background:#f3f7ff}
+.rec h3{margin:0 0 6px;font-size:18px}
+.rec.warn{border-color:var(--red);background:#fff5f4}
+.small{font-size:13px;color:var(--mute)}
+video,img.media{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+footer{max-width:1040px;margin:0 auto;padding:16px 16px 40px;color:var(--mute);font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--amber);border:1px solid var(--amber);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:6px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.v3wrap{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f3f5f8;min-height:300px}
+.v3wrap canvas{width:100%;height:auto}
+.v3ov{position:absolute;left:8px;top:8px;right:8px;max-width:calc(100% - 16px);background:rgba(255,255,255,.88);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.35;pointer-events:none;font-variant-numeric:tabular-nums}
+.v3ov b{font-size:14px}
+.v3badge{display:inline-block;font-size:12px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle;background:#fff}
+@media (max-width:520px){h2{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>When does model-based search pay off for robot-arm design?</h1>
+  <div class="by">Diana Nam · MIT 2.156 · interactive companion to the poster</div>
+  <p class="lede">Every design costs one physics simulation. We ask when a learned surrogate (Bayesian optimisation) beats a well-tuned genetic algorithm, and when it only adds overhead. All curves are real runs: 200 simulations, 10 seeds.</p>
+  <div class="legend"><span><i style="background:#0b3d91"></i>model-based (BoTorch, SA-NSGA-II, GP-BO)</span><span><i style="background:#4d4d4d"></i>tuned GA / random</span><span><i style="background:#c0392b"></i>worse / missed / invalid</span></div>
+</header>
+<nav><div>
+  <a href="#watch">1 Watch the search</a><a href="#arm">2 Meet the arm</a><a href="#cost">3 Is it worth it?</a><a href="#pick">4 Which method?</a><a href="#ai">5 AI agents</a><a href="#view3d">6 3D arms</a>
+</div></nav>
+<main>
+
+<section id="watch">
+  <h2>1 · Watch the search</h2>
+  <p class="sub">Each dot is one simulated design (seed 0). Dot colour = tip sag. Red × = invalid design that still cost a simulation.</p>
+  <div class="ctl">
+    <label>Task <select id="w-task"><option value="easy_mj">easy · 5 variables</option><option value="medium_mj">medium · 12 vars, obstacle</option><option value="spatial">spatial · 3-D, 22 vars</option></select></label>
+    <label>Left <select id="w-a"></select></label>
+    <label>Right <select id="w-b"></select></label>
+  </div>
+  <div class="ctl"><button class="primary" id="w-play">Play</button><button id="w-reset">Restart</button>
+    <label>Speed <select id="w-speed"><option value="10">slow</option><option value="25" selected>normal</option><option value="60">fast</option></select></label>
+    <span class="readout" id="w-k">simulation 1 / 200</span></div>
+  <input type="range" id="w-slider" min="1" max="200" value="1" aria-label="simulation number">
+  <div class="grid2" style="margin-top:10px">
+    <div class="card"><h3><span class="sw" id="w-swa"></span><span id="w-ta"></span></h3><canvas id="w-ca"></canvas><div class="readout" id="w-ra"></div></div>
+    <div class="card"><h3><span class="sw" id="w-swb"></span><span id="w-tb"></span></h3><canvas id="w-cb"></canvas><div class="readout" id="w-rb"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Quality of the best designs so far (HV gap, lower is better)</h3><canvas id="w-ch"></canvas>
+    <p class="cap">Solid = this seed (seed 0) up to now · dashed + band = mean ± 95% CI over 10 seeds (full run) · line in each scatter = best reach-vs-torque trade-off so far (2-D projection of the front).</p></div>
+  <p class="take" id="w-take"></p>
+</section>
+
+<section id="arm">
+  <h2>2 · Meet the arm</h2>
+  <p class="sub">Tap a design from the final front of BoTorch q=1 (seed 0, 200 simulations). The arm replays the joint angles MuJoCo found for each of the 30 targets.</p>
+  <div class="ctl"><button class="chip" id="a-easy" aria-pressed="true">easy task</button><button class="chip" id="a-medium" aria-pressed="false">medium task (obstacle)</button></div>
+  <div class="grid2">
+    <div class="card"><h3>Front designs: reach miss vs peak torque</h3><canvas id="a-front" class="touch"></canvas><p class="cap">Tap a point. Lower-left is better; marker size = tip sag.</p><div id="a-list" class="opts" style="margin-top:6px"></div></div>
+    <div class="card"><h3 id="a-title">Arm</h3><canvas id="a-cv"></canvas>
+      <div class="ctl" style="margin:6px 0"><button class="primary" id="a-play">Replay</button><label>Speed <select id="a-speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select></label></div>
+      <div class="stats"><div class="stat"><b id="s-miss">–</b><span>targets missed</span></div><div class="stat"><b id="s-tq">–</b><span>peak torque (N·m)</span></div><div class="stat"><b id="s-sag">–</b><span>tip sag (mm)</span></div><div class="stat"><b id="s-now">–</b><span>torque now (N·m)</span></div></div>
+    </div>
+  </div>
+  <p class="take" id="a-take"></p>
+  <div class="grid2" style="margin-top:14px">
+    <div><video id="a-video" src="media/arm_demo.mp4" controls muted loop playsinline preload="none" poster="media/hero.jpg"></video><p class="cap">MuJoCo render: the balanced easy-task design visiting its targets (1 kg payload, real speed).</p></div>
+    <div><img class="media" src="media/medium.jpg" alt="MuJoCo render of a medium-task arm with obstacle" loading="lazy"><p class="cap">MuJoCo render of an arm on the medium task (shelf obstacle).</p></div>
+  </div>
+</section>
+
+<section id="cost">
+  <h2>3 · Is it worth it?</h2>
+  <p class="sub">Wall-clock to reach the quality that the tuned GA has after 200 simulations: method overhead + simulations needed × cost per simulation. Drag the slider.</p>
+  <div class="ctl"><label>Task <select id="c-task"><option value="easy_mj">easy</option><option value="medium_mj">medium</option><option value="spatial">spatial</option></select></label></div>
+  <div class="readout" style="font-size:16px"><b id="c-val">1 s</b> per simulation</div>
+  <input type="range" id="c-slider" min="0" max="1000" value="333" aria-label="seconds per simulation (log scale)">
+  <div class="small" style="display:flex;justify-content:space-between"><span>1 ms</span><span>1 s</span><span>1000 s</span></div>
+  <canvas id="c-cv"></canvas>
+  <p class="cap">Log scale. Overhead and simulations-needed come from the 10-seed mean curves and the isolated timing runs (one run per cell, measured). Red = never reaches the GA's quality within the tested budget.</p>
+  <p class="take" id="c-take"></p>
+  <p class="small">The gripper task is noisy (8 noisy trials per evaluation): its crossover costs are computed from the noisy HV and are not shown here; with noise-free re-scoring no model-based method beat the tuned GA after about 100 simulations.</p>
+</section>
+
+<section id="pick">
+  <h2>4 · Which method should I use?</h2>
+  <p class="sub">Rules of thumb read off our four tasks (10 seeds each). Tap your answers.</p>
+  <div id="p-q"></div>
+  <div id="p-rec"></div>
+  <button id="p-reset" style="margin-top:6px">Start over</button>
+</section>
+
+<section id="ai">
+  <h2>5 · Can AI agents design arms? <span class="tag">exploratory</span></h2>
+  <p class="sub">Round-1 designs proposed by off-the-shelf AI agents (Claude, GPT, Gemini) for the easy task: 20 designs each, scored with the same MuJoCo evaluator. 3 runs per cell; settings not controlled, so not exactly replicable.</p>
+  <canvas id="l-cv"></canvas>
+  <p class="cap">Dots = individual runs (hypervolume of the 20 designs, higher is better). Grey band = random designs (mean ± 95% CI over 10 draws). "with physics" = the prompt names the robot-arm problem; "without" = variables are anonymised.</p>
+  <p class="take" id="l-take"></p>
+</section>
+
+<section id="view3d">
+  <h2>6 · See the arms in 3D <span class="v3badge">replay, not live physics</span></h2>
+  <p class="sub">A 3D replay of states MuJoCo already computed for saved designs (the same inverse kinematics and the same min-jerk tour as the evaluator). Nothing is simulated in your browser. Drag to orbit, pinch or scroll to zoom. Motors (dark) and the 1 kg payload (orange) are the model's point masses drawn as markers.</p>
+  <div id="v3-host">
+    <div id="v3-ui" style="display:none">
+      <div class="ctl" id="v3-tabs"></div>
+      <div class="ctl" id="v3-designs" style="margin-top:-4px"></div>
+      <div class="v3wrap" id="v3-wrap"><div class="v3ov"><b id="v3-name">–</b><br><b id="v3-reached">–</b> reached · <b id="v3-torque">–</b> · <b id="v3-sag">–</b> sag<br><span id="v3-cur">–</span></div></div>
+      <div class="ctl" style="margin-top:10px"><button class="primary" id="v3-play">Play</button><button id="v3-reset">Reset view</button><label>Speed <select id="v3-speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div>
+      <input type="range" id="v3-scrub" min="0" max="100" value="0" aria-label="frame">
+      <p class="cap" id="v3-src"></p><p class="cap">Green targets were reached by this arm, red ones were not reachable without a collision. Peak torque and sag are the values stored with the design (evaluator).</p>
+    </div>
+    <p class="small" style="margin:6px 0 10px"><a href="viewer3d/">Open the full 3D viewer (mjviser)</a></p>
+    <div id="v3-loading" class="small">The 3D view loads when you scroll here…</div>
+    <div id="v3-fallback" style="display:none"><p class="take" id="v3-msg">3D view needs WebGL; here is a video of the same arm.</p><video src="media/arm_demo.mp4" controls muted loop playsinline preload="none" poster="media/hero.jpg"></video></div>
+  </div>
+</section>
+
+</main>
+<footer>Data: results_mj/ (10 test seeds 0–9, 200 simulations, HV reference point 1.1) and the AI-agent study, summarised in FINAL_NUMBERS.md. No new experiments were run for this page; arm motions are deterministic replays of saved designs in MuJoCo. The AI-agent part is exploratory (n = 3 per cell).</footer>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

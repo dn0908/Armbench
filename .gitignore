@@ -26,3 +26,4 @@ results/cache/
 *.webm
 !demo/**/*.mp4
 !demo/**/*.webm
+site_docs.zip
