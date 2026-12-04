@@ -9,6 +9,6 @@ authors:
 date-released: "2026-12-04"
 year: 2026
 license: MIT
-repository-code: "<REPO_URL>"
+repository-code: "https://github.com/dn0908/Armbench"
 abstract: "Matched-simulation-budget comparison of random search, a tuned genetic algorithm, GP-BO, surrogate-assisted NSGA-II and BoTorch qLogNEHVI on four MuJoCo robot-arm design tasks, with a cost-sweep crossover analysis, a feasibility-modelling study, surrogate-trust (conformal) analysis and an exploratory study of off-the-shelf AI agents."
 keywords: [Bayesian optimization, multi-objective optimization, robot design, surrogate-assisted evolution, hypervolume, MuJoCo]

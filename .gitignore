@@ -1,0 +1,28 @@
+# caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+# secrets / environment
+.env
+*.env
+# raw per-run files live in release_assets/raw_runs.zip (attach it to a GitHub Release); never commit them
+results/raw/
+results/smoke*/
+results/mine/
+*.npz
+release_assets/*
+!release_assets/.gitkeep
+# run caches
+*.lock
+progress/
+results/cache/
+# large media (the poster demo in demo/ may keep its small videos)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+!demo/**/*.mp4
+!demo/**/*.webm
