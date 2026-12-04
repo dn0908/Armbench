@@ -1,0 +1,3 @@
+regime,n_pool_designs,front_size_methods_only,hv_pool_methods_only,front_size_incl_llm,hv_pool_incl_llm,llm_improves_pool,lhs_equals_method_init_maxabs,curves_vs_npz_maxabs_hv
+easy,30380,997,1.063911594630545,1002,1.0639600546259356,True,0.0,1.1102230246251565e-16
+medium,28850,324,0.9500148868657519,308,0.9500158311950739,True,0.0,0.0

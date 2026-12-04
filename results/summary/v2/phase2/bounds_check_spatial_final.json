@@ -1,0 +1,1 @@
+{"regime": "spatial", "tag": "final", "n_random": 1000, "n_valid": 921, "invalid_share": 0.07899999999999996, "invalid_reasons": {"actuator_limit": 114}, "n_pareto": 67, "nadir_torque": 52.81719453228031, "nadir_sag": 14.307188090874822}

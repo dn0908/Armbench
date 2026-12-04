@@ -1,0 +1,1 @@
+{"regime": "gripper", "tag": "after", "n_random": 1000, "n_valid": 1000, "invalid_share": 0.0, "invalid_reasons": {}, "n_pareto": 19, "nadir_torque": 402.4960525984055, "nadir_sag": 147.44449060584157}

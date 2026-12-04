@@ -1,0 +1,22 @@
+471 designs to re-evaluate (k=64)
+                                           0                 1       2         3            4       5
+method                      botorch_nehvi_q1  botorch_nehvi_q5   gp_bo  sa_nsga2  pymoo_tuned  random
+n                                         10                10      10        10           10      10
+n_nd_mean                                4.6               4.3     5.8       9.1          8.0    15.3
+hv_noisy_k8_500                       1.1662            1.1652  1.1685    1.1693       1.1707  1.0724
+hv_noisy_k8_500_ci95                  0.0031             0.002  0.0014     0.003       0.0018  0.0098
+hv_nd_only_noisy                      1.1662            1.1652  1.1685    1.1693       1.1707  1.0724
+hv_nd_only_noisy_ci95                 0.0031             0.002  0.0014     0.003       0.0018  0.0098
+hv_reeval_k64                         0.9816            1.0414  0.9424    0.9794       0.9541  1.0539
+hv_reeval_k64_ci95                    0.0779             0.035  0.0713    0.0975        0.064  0.0235
+mean_fail_noisy                       0.2776            0.2923  0.2769    0.2978       0.2265  0.2222
+mean_fail_noisy_ci95                  0.0883            0.0786  0.0818    0.1035       0.0323  0.0382
+mean_fail_k64                         0.4208             0.426  0.4719    0.4817       0.5085  0.2637
+mean_fail_k64_ci95                    0.0618            0.0393  0.0694    0.0918       0.0742  0.0282
+hv_noisy_k8_500_diff_vs_ga           -0.0045           -0.0056 -0.0022   -0.0014          NaN -0.0983
+hv_noisy_k8_500_wilcoxon_p            0.0371            0.0039  0.0098    0.6953          NaN   0.002
+hv_reeval_k64_diff_vs_ga              0.0275            0.0873 -0.0117    0.0253          NaN  0.0997
+hv_reeval_k64_wilcoxon_p              0.9219            0.0488  0.7695    0.4316          NaN  0.0098
+rank_noisy                               4.0               5.0     3.0       2.0          1.0     6.0
+rank_reeval                              3.0               2.0     6.0       4.0          5.0     1.0
+union re-eval front size 81 HV 1.1593958103031525

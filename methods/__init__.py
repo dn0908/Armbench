@@ -1,0 +1,1 @@
+"""Optimisers: random, NSGA-II (numpy cross-check), GP-BO (ParEGO), SA-NSGA-II (base.py); pymoo NSGA-II and BoTorch qLogNEHVI/qLogEHVI (lib.py); feasibility, valid-only and trust-region variants (feas.py)."""

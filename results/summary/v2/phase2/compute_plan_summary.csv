@@ -1,0 +1,5 @@
+plan,resource,runs,solo_h,wall_h
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",CPU(20 workers),720,24.6,1.2
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",GPU(MPS x4),440,207.5,51.9
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",CPU(20 workers),1040,35.5,1.8
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",GPU(MPS x4),520,1022.1,255.5

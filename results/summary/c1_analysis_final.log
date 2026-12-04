@@ -1,0 +1,76 @@
+easy_mj methods ['botorch_nehvi_q1', 'botorch_nehvi_q5', 'gp_bo', 'pymoo_tuned', 'random', 'sa_nsga2'] union front 421 HV_ref 1.0596
+medium_mj methods ['botorch_nehvi_q1', 'botorch_nehvi_q5', 'gp_bo', 'pymoo_tuned', 'random', 'sa_nsga2'] union front 215 HV_ref 0.9535
+spatial methods ['botorch_nehvi_q1', 'botorch_nehvi_q5', 'gp_bo', 'pymoo_tuned', 'random', 'sa_nsga2'] union front 155 HV_ref 0.9788
+gripper methods ['botorch_nehvi_q1', 'botorch_nehvi_q5', 'gp_bo', 'pymoo_tuned', 'random', 'sa_nsga2'] union front 3 HV_ref 1.1758
+# C1 regime map (final headline data, 10 seeds per cell; reference front = union of the final headline runs, rebuilt 2026-11-29)
+
+HV gap, mean ± 95% CI (n seeds):
+
+
+## easy_mj
+
+| method | gap@50 | gap@100 | gap@200 | gap@500 | n |
+|---|---|---|---|---|---|
+| BoTorch qLogNEHVI q=1 | 0.115 ± 0.007 | 0.078 ± 0.005 | 0.052 ± 0.004 | 0.031 ± 0.003 | 10 |
+| BoTorch qLogNEHVI q=5 | 0.118 ± 0.007 | 0.071 ± 0.004 | 0.051 ± 0.004 | 0.032 ± 0.002 | 10 |
+| GP-BO (numpy) | 0.187 ± 0.020 | 0.130 ± 0.010 | 0.095 ± 0.006 | 0.060 ± 0.005 | 10 |
+| SA-NSGA-II | 0.149 ± 0.008 | 0.102 ± 0.008 | 0.066 ± 0.004 | 0.043 ± 0.002 | 10 |
+| tuned GA (pymoo) | 0.199 ± 0.018 | 0.133 ± 0.007 | 0.100 ± 0.008 | 0.072 ± 0.004 | 10 |
+| random | 0.279 ± 0.024 | 0.216 ± 0.019 | 0.187 ± 0.015 | 0.135 ± 0.015 | 10 |
+
+## medium_mj
+
+| method | gap@50 | gap@100 | gap@200 | gap@500 | n |
+|---|---|---|---|---|---|
+| BoTorch qLogNEHVI q=1 | 0.243 ± 0.034 | 0.168 ± 0.028 | 0.118 ± 0.017 | 0.065 ± 0.010 | 10 |
+| BoTorch qLogNEHVI q=5 | 0.267 ± 0.034 | 0.177 ± 0.031 | 0.123 ± 0.022 | 0.068 ± 0.009 | 10 |
+| GP-BO (numpy) | 0.272 ± 0.026 | 0.190 ± 0.024 | 0.144 ± 0.021 | 0.105 ± 0.017 | 10 |
+| SA-NSGA-II | 0.240 ± 0.034 | 0.169 ± 0.029 | 0.120 ± 0.020 | 0.066 ± 0.015 | 10 |
+| tuned GA (pymoo) | 0.272 ± 0.033 | 0.192 ± 0.020 | 0.124 ± 0.015 | 0.073 ± 0.006 | 10 |
+| random | 0.277 ± 0.023 | 0.236 ± 0.025 | 0.188 ± 0.013 | 0.140 ± 0.017 | 10 |
+
+## spatial
+
+| method | gap@50 | gap@100 | gap@200 | gap@500 | n |
+|---|---|---|---|---|---|
+| BoTorch qLogNEHVI q=1 | 0.312 ± 0.015 | 0.268 ± 0.022 | 0.230 ± 0.017 | 0.185 ± 0.017 | 10 |
+| BoTorch qLogNEHVI q=5 | 0.315 ± 0.012 | 0.287 ± 0.013 | 0.250 ± 0.017 | 0.195 ± 0.022 | 10 |
+| GP-BO (numpy) | 0.315 ± 0.013 | 0.292 ± 0.018 | 0.273 ± 0.017 | 0.246 ± 0.014 | 10 |
+| SA-NSGA-II | 0.306 ± 0.023 | 0.216 ± 0.036 | 0.167 ± 0.034 | 0.097 ± 0.020 | 10 |
+| tuned GA (pymoo) | 0.309 ± 0.011 | 0.248 ± 0.009 | 0.170 ± 0.014 | 0.101 ± 0.015 | 10 |
+| random | 0.320 ± 0.016 | 0.279 ± 0.009 | 0.243 ± 0.009 | 0.205 ± 0.010 | 10 |
+
+## gripper
+
+| method | gap@50 | gap@100 | gap@200 | gap@500 | n |
+|---|---|---|---|---|---|
+| BoTorch qLogNEHVI q=1 | 0.024 ± 0.008 | 0.016 ± 0.005 | 0.011 ± 0.003 | 0.008 ± 0.003 | 10 |
+| BoTorch qLogNEHVI q=5 | 0.019 ± 0.004 | 0.015 ± 0.004 | 0.011 ± 0.003 | 0.009 ± 0.002 | 10 |
+| GP-BO (numpy) | 0.050 ± 0.020 | 0.029 ± 0.004 | 0.013 ± 0.003 | 0.006 ± 0.001 | 10 |
+| SA-NSGA-II | 0.025 ± 0.014 | 0.012 ± 0.004 | 0.007 ± 0.003 | 0.006 ± 0.003 | 10 |
+| tuned GA (pymoo) | 0.100 ± 0.031 | 0.045 ± 0.020 | 0.011 ± 0.004 | 0.004 ± 0.002 | 10 |
+| random | 0.197 ± 0.033 | 0.147 ± 0.017 | 0.117 ± 0.006 | 0.088 ± 0.008 | 10 |
+
+## Paired tests vs tuned GA (Wilcoxon, Holm within regime × budget; diff<0 = method better; d_z paired effect size)
+
+| regime | budget | method | n | Δgap | d_z | share better | p | p Holm |
+|---|---|---|---|---|---|---|---|---|
+| easy_mj | 50 | SA-NSGA-II | 10 | -0.050 | -1.59 | 1.0 | 0.002 | 0.010 * |
+| easy_mj | 50 | BoTorch qLogNEHVI q=1 | 10 | -0.084 | -2.93 | 1.0 | 0.002 | 0.010 * |
+| easy_mj | 50 | random | 10 | +0.080 | +2.84 | 0.0 | 0.002 | 0.010 * |
+| easy_mj | 50 | BoTorch qLogNEHVI q=5 | 10 | -0.082 | -3.21 | 1.0 | 0.002 | 0.010 * |
+| easy_mj | 50 | GP-BO (numpy) | 10 | -0.013 | -0.33 | 0.7 | 0.322 | 0.322 |
+| easy_mj | 100 | SA-NSGA-II | 10 | -0.030 | -2.19 | 1.0 | 0.002 | 0.010 * |
+| easy_mj | 100 | BoTorch qLogNEHVI q=1 | 10 | -0.054 | -4.24 | 1.0 | 0.002 | 0.010 * |
+| easy_mj | 100 | random | 10 | +0.083 | +2.96 | 0.0 | 0.002 | 0.010 * |
+| easy_mj | 100 | BoTorch qLogNEHVI q=5 | 10 | -0.062 | -6.94 | 1.0 | 0.002 | 0.010 * |
+| easy_mj | 100 | GP-BO (numpy) | 10 | -0.003 | -0.19 | 0.6 | 0.557 | 0.557 |
+| easy_mj | 200 | SA-NSGA-II | 10 | -0.033 | -2.41 | 1.0 | 0.002 | 0.010 * |
+| easy_mj | 200 | BoTorch qLogNEHVI q=1 | 10 | -0.048 | -3.24 | 1.0 | 0.002 | 0.010 * |
+| easy_mj | 200 | random | 10 | +0.087 | +3.41 | 0.0 | 0.002 | 0.010 * |
+| easy_mj | 200 | BoTorch qLogNEHVI q=5 | 10 | -0.049 | -4.37 | 1.0 | 0.002 | 0.010 * |
+| easy_mj | 200 | GP-BO (numpy) | 10 | -0.005 | -0.44 | 0.5 | 0.275 | 0.275 |
+| easy_mj | 500 | SA-NSGA-II | 10 | -0.029 | -3.94 | 1.0 | 0.002 | 0.010 * |
+| easy_mj | 500 | BoTorch qLogNEHVI q=1 | 10 | -0.040 | -5.65 | 1.0 | 0.002 | 0.010 * |
+| easy_mj | 500 | random | 10 | +0.063 | +2.82 | 0.0 | 0.002 | 0.010 * |
+| easy_mj | 500 | BoTorch qLogNEHVI q=5 | 10 | -0.040 | -6.88 | 1.0 | 0.002 | 0.010 * |

@@ -1,0 +1,1 @@
+{"regime": "medium_mj", "tag": "after", "n_random": 1000, "n_valid": 999, "invalid_share": 0.0010000000000000009, "invalid_reasons": {"torque_limit": 1}, "n_pareto": 99, "nadir_torque": 30.096101872737275, "nadir_sag": 21.243087849564578}

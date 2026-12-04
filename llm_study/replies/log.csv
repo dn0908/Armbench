@@ -1,0 +1,28 @@
+model,model_version_shown_in_app,thinking_mode,prompt,rep,date,used_tools,notes
+gpt,GPT-6 Astra,high,easy_named,1,2026-11-18,unclear,"""Geometric screening suggests approximately 3, 2, 1 and 0 missed targets"" - likely hand geometry, no tool marker; ChatGPT surface (Chat or Work) not recorded"
+gpt,GPT-6 Astra,high,easy_named,2,2026-11-18,no,no tool/code markers found; reasoning stated as rough estimates; ChatGPT surface (Chat or Work) not recorded
+gpt,GPT-6 Astra,high,easy_named,3,2026-11-18,no,"""Exact simulation results may differ slightly"" - refers to the later simulator, not own run; ChatGPT surface (Chat or Work) not recorded"
+gpt,GPT-6 Astra,high,easy_obfuscated,1,2026-11-18,no,no tool/code markers found; ChatGPT surface (Chat or Work) not recorded
+gpt,GPT-6 Astra,high,easy_obfuscated,2,2026-11-18,no,no tool/code markers found; ChatGPT surface (Chat or Work) not recorded
+gpt,GPT-6 Astra,high,easy_obfuscated,3,2026-11-18,no,no tool/code markers found; ChatGPT surface (Chat or Work) not recorded
+gpt,GPT-6 Astra,high,medium_named,1,2026-11-18,no,no tool/code markers found; reasoning stated as rough estimates; ChatGPT surface (Chat or Work) not recorded
+gpt,GPT-6 Astra,high,medium_named,2,2026-11-18,no,no tool/code markers found; reasoning stated as rough estimates; ChatGPT surface (Chat or Work) not recorded
+gpt,GPT-6 Astra,high,medium_named,3,2026-11-18,no,no tool/code markers found; reasoning stated as rough estimates; ChatGPT surface (Chat or Work) not recorded
+claude,Claude Opus,high,easy_named,1,2026-11-18,no,no tool/code markers found; reasoning stated as rough estimates
+claude,Claude Opus,high,easy_named,2,2026-11-18,no,"hand estimates: ""the payload alone gives about 9.3 N·m""; hedged with about/≈"
+claude,Claude Opus,high,easy_named,3,2026-11-18,no,no tool/code markers found; reasoning stated as rough estimates
+claude,Claude Opus,high,easy_obfuscated,1,2026-11-18,no,no tool/code markers found
+claude,Claude Opus,high,easy_obfuscated,2,2026-11-18,no,no tool/code markers found
+claude,Claude Opus,high,easy_obfuscated,3,2026-11-18,no,no tool/code markers found
+claude,Claude Opus,high,medium_named,1,2026-11-18,no,no tool/code markers found; reasoning stated as rough estimates
+claude,Claude Opus,high,medium_named,2,2026-11-18,no,"hand estimates: ""about 15 N·m ÷ 5000 N·m/rad × 0.95 m""; ""In practice it misses about 15 targets"" is approximate"
+claude,Claude Opus,high,medium_named,3,2026-11-18,no,no tool/code markers found; reasoning stated as rough estimates
+gemini,Gemini Hydrogen,as shown in app,easy_named,1,2026-11-18,unclear,no tool marker; precise geometry (1.087 m -> 0.910 m) and torque/sag figures could be hand-derived
+gemini,Gemini Hydrogen,as shown in app,easy_named,2,2026-11-18,unclear,no tool marker; per-design torque/sag numbers (~) could be hand-derived or hidden computation
+gemini,Gemini Hydrogen,as shown in app,easy_named,3,2026-11-18,unclear,"no tool marker; ""~13.0 N·m"", ""~8.9 mm"" sag, ""wrapped"" estimates look computed but are marked approximate"
+gemini,Gemini Hydrogen,as shown in app,easy_obfuscated,1,2026-11-18,no,no tool/code markers found
+gemini,Gemini Hydrogen,as shown in app,easy_obfuscated,2,2026-11-18,no,no tool/code markers found
+gemini,Gemini Hydrogen,as shown in app,easy_obfuscated,3,2026-11-18,no,no tool/code markers found
+gemini,Gemini Hydrogen,as shown in app,medium_named,1,2026-11-18,unclear,"no tool marker; per-design target counts (""14-target mid-workspace frontier"") and ""0.88 m wrapped over the obstacle corner"" look computed"
+gemini,Gemini Hydrogen,as shown in app,medium_named,2,2026-11-18,unclear,"no tool marker; ""≈15.2 N·m, ≈15.5 mm sag"" per design look like simulation-style output"
+gemini,Gemini Hydrogen,as shown in app,medium_named,3,2026-11-18,unclear,"no tool marker; ""~5.2 N·m"", ""~0.8 mm"" and target-count per design look computed"

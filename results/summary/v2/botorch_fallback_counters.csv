@@ -1,0 +1,9 @@
+method,n_acq_fail,n_fit_fail,n_fit_recovered,n_acq_pool,n_dup_cap_pool,n_dup_retry,n_random_fallback
+easy_botorch_ehvi_q1,0,0,0,0,0,6,0
+easy_botorch_ehvi_q5,0,0,0,0,0,0,0
+easy_botorch_nehvi_q1,0,0,0,0,0,0,0
+easy_botorch_nehvi_q5,0,0,0,0,0,0,0
+medium_botorch_ehvi_q1,0,0,0,0,0,2,0
+medium_botorch_ehvi_q5,0,0,0,0,0,0,0
+medium_botorch_nehvi_q1,0,0,0,0,0,0,0
+medium_botorch_nehvi_q5,0,0,0,0,0,0,0

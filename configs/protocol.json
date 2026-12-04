@@ -1,0 +1,112 @@
+{
+ "frozen": "2026-11-20 (bounds/normalisation); metrics defined 2026-11-19",
+ "test_seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "tuning_seeds": [
+  100,
+  101,
+  102,
+  103,
+  104
+ ],
+ "budget_grid": [
+  50,
+  100,
+  200,
+  500
+ ],
+ "primary_reference_point": 1.1,
+ "reference_points": {
+  "ref1.0": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "ref1.1": [
+   1.1,
+   1.1,
+   1.1
+  ],
+  "ref1.5": [
+   1.5,
+   1.5,
+   1.5
+  ]
+ },
+ "normalisation": {
+  "easy_mj": {
+   "ideal": [
+    0.0,
+    3.748016,
+    0.518724
+   ],
+   "nadir": [
+    1.0,
+    26.892321,
+    9.297156
+   ]
+  },
+  "medium_mj": {
+   "ideal": [
+    0.0,
+    0.049237,
+    0.035075
+   ],
+   "nadir": [
+    1.0,
+    30.034696,
+    20.23286
+   ]
+  },
+  "spatial": {
+   "ideal": [
+    0.0,
+    4.525465,
+    0.500068
+   ],
+   "nadir": [
+    1.0,
+    54.666268,
+    14.092134
+   ]
+  },
+  "gripper": {
+   "ideal": [
+    0.0,
+    154.256269,
+    59.422321
+   ],
+   "nadir": [
+    1.0,
+    400.051402,
+    147.218451
+   ]
+  }
+ },
+ "bounds_random_designs": 3000,
+ "bounds_seed": 999,
+ "penalty_objectives_planar": [
+  1.0,
+  400.0,
+  400.0
+ ],
+ "penalty_objectives_spatial": [
+  1.0,
+  400.0,
+  400.0
+ ],
+ "torque_limit_Nm": 60.0,
+ "shared_initial_design": "Latin hypercube, n0 = max(20, 2*n_var+1) (planar/gripper) or 45 (spatial headline runs), seeded by (seed, 777), identical for every method",
+ "metric": "HV gap = 1 - HV/HV(reference front), reference front = non-dominated union of all evaluated designs (all methods, seeds, budgets) on the task",
+ "statistics": "paired exact Wilcoxon signed-rank, Holm within task x budget, d_z effect size, t 95% CI"
+}

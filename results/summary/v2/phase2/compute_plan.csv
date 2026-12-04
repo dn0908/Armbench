@@ -1,0 +1,57 @@
+plan,regime,method,runs,sims_per_run,sec_per_run,total_h_solo,resource,wall_h
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R1_easy,random,65,500,47.0,0.8486111111111111,CPU(20 workers),0.042430555555555555
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R1_easy,nsga2_tuned(pymoo),65,500,47.0,0.8486111111111111,CPU(20 workers),0.042430555555555555
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R1_easy,gp_bo,65,500,107.26912966576236,1.9368037300762648,CPU(20 workers),0.09684018650381324
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R1_easy,sa_nsga2,65,500,96.39880020893355,1.7405338926613003,CPU(20 workers),0.08702669463306502
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R1_easy,botorch_q1,65,500,4692.432690935692,84.72447914189443,GPU(MPS x4),21.18111978547361
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R1_easy,botorch_q5,65,500,2776.8910823335905,50.13831120880094,GPU(MPS x4),12.534577802200236
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R2_medium,random,65,500,69.0,1.2458333333333333,CPU(20 workers),0.06229166666666667
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R2_medium,nsga2_tuned(pymoo),65,500,69.0,1.2458333333333333,CPU(20 workers),0.06229166666666667
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R2_medium,gp_bo,65,500,177.69150633709066,3.2083188644196925,CPU(20 workers),0.16041594322098462
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R2_medium,sa_nsga2,65,500,139.15124735378856,2.512453077221182,CPU(20 workers),0.1256226538610591
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R2_medium,botorch_q1,65,500,11529.842031361677,208.17770334403028,GPU(MPS x4),52.04442583600757
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R2_medium,botorch_q5,65,500,9248.750306460484,166.99132497775875,GPU(MPS x4),41.74783124443969
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R3_spatial,random,65,500,89.0,1.6069444444444445,CPU(20 workers),0.08034722222222222
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R3_spatial,nsga2_tuned(pymoo),65,500,89.0,1.6069444444444445,CPU(20 workers),0.08034722222222222
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R3_spatial,gp_bo,65,500,197.69150633709066,3.5694299755308037,CPU(20 workers),0.17847149877654017
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R3_spatial,sa_nsga2,65,500,159.15124735378856,2.8735641883322933,CPU(20 workers),0.14367820941661466
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R3_spatial,botorch_q1,65,500,11539.842031361677,208.35825889958582,GPU(MPS x4),52.089564724896455
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R3_spatial,botorch_q5,65,500,9258.750306460484,167.17188053331432,GPU(MPS x4),41.79297013332858
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R4_gripper,random,65,500,142.0,2.563888888888889,CPU(20 workers),0.12819444444444444
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R4_gripper,nsga2_tuned(pymoo),65,500,142.0,2.563888888888889,CPU(20 workers),0.12819444444444444
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R4_gripper,gp_bo,65,500,202.26912966576236,3.6520815078540427,CPU(20 workers),0.18260407539270213
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R4_gripper,sa_nsga2,65,500,191.39880020893355,3.455811670439078,CPU(20 workers),0.17279058352195392
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R4_gripper,botorch_q1,65,500,4739.932690935692,85.58211803078333,GPU(MPS x4),21.395529507695834
+"full: 10 inst/regime, 20 seeds headline + 5 other, all methods to 500",R4_gripper,botorch_q5,65,500,2824.3910823335905,50.995950097689835,GPU(MPS x4),12.748987524422459
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R1_easy,random,45,500,47.0,0.5875,CPU(20 workers),0.029375000000000002
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R1_easy,nsga2_tuned(pymoo),45,500,47.0,0.5875,CPU(20 workers),0.029375000000000002
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R1_easy,gp_bo,45,500,107.26912966576236,1.3408641208220295,CPU(20 workers),0.06704320604110148
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R1_easy,sa_nsga2,45,500,96.39880020893355,1.2049850026116693,CPU(20 workers),0.060249250130583465
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R1_easy,botorch_q1,45,200,784.2,9.8025,GPU(MPS x4),2.450625
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R1_easy,botorch_q5,45,200,558.2,6.977500000000001,GPU(MPS x4),1.7443750000000002
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R2_medium,random,45,500,69.0,0.8625,CPU(20 workers),0.043125000000000004
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R2_medium,nsga2_tuned(pymoo),45,500,69.0,0.8625,CPU(20 workers),0.043125000000000004
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R2_medium,gp_bo,45,500,177.69150633709066,2.2211438292136334,CPU(20 workers),0.11105719146068167
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R2_medium,sa_nsga2,45,500,139.15124735378856,1.739390591922357,CPU(20 workers),0.08696952959611784
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R2_medium,botorch_q1,45,200,1921.6,24.02,GPU(MPS x4),6.005
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R2_medium,botorch_q5,45,200,1850.6,23.1325,GPU(MPS x4),5.783125
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R3_spatial,random,45,500,89.0,1.1125,CPU(20 workers),0.055625
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R3_spatial,nsga2_tuned(pymoo),45,500,89.0,1.1125,CPU(20 workers),0.055625
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R3_spatial,gp_bo,45,500,197.69150633709066,2.471143829213633,CPU(20 workers),0.12355719146068164
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R3_spatial,sa_nsga2,45,500,159.15124735378856,1.989390591922357,CPU(20 workers),0.09946952959611785
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R3_spatial,botorch_q1,45,200,1925.6,24.07,GPU(MPS x4),6.0175
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R3_spatial,botorch_q5,45,200,1854.6,23.1825,GPU(MPS x4),5.795625
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R4_gripper,random,45,500,142.0,1.775,CPU(20 workers),0.08875
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R4_gripper,nsga2_tuned(pymoo),45,500,142.0,1.775,CPU(20 workers),0.08875
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R4_gripper,gp_bo,45,500,202.26912966576236,2.5283641208220295,CPU(20 workers),0.1264182060411015
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R4_gripper,sa_nsga2,45,500,191.39880020893355,2.3924850026116697,CPU(20 workers),0.11962425013058349
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R4_gripper,botorch_q1,45,200,803.2,10.04,GPU(MPS x4),2.51
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R4_gripper,botorch_q5,45,200,577.2,7.215000000000001,GPU(MPS x4),1.8037500000000002
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R1_easy,botorch_q1 @500 headline,10,500,2357.716345467846,6.549212070744018,GPU(MPS x4),1.6373030176860044
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R1_easy,botorch_q5 @500 headline,10,500,1399.9455411667952,3.888737614352209,GPU(MPS x4),0.9721844035880522
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R2_medium,botorch_q1 @500 headline,10,500,5781.9210156808385,16.060891710224553,GPU(MPS x4),4.015222927556138
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R2_medium,botorch_q5 @500 headline,10,500,4641.375153230242,12.892708758972894,GPU(MPS x4),3.2231771897432235
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R3_spatial,botorch_q1 @500 headline,10,500,5791.9210156808385,16.08866948800233,GPU(MPS x4),4.022167372000583
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R3_spatial,botorch_q5 @500 headline,10,500,4651.375153230242,12.920486536750673,GPU(MPS x4),3.230121634187668
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R4_gripper,botorch_q1 @500 headline,10,500,2405.216345467846,6.681156515188462,GPU(MPS x4),1.6702891287971156
+"cut: 8 inst/regime, 10 seeds headline + 5 other, BoTorch 200 sims (500 only on headline, warm-start)",R4_gripper,botorch_q5 @500 headline,10,500,1447.4455411667952,4.020682058796654,GPU(MPS x4),1.0051705146991634

@@ -1,0 +1,7 @@
+regime,prompt,model,rep,idx,n_links,toy_reach_miss,toy_torque,toy_sag,mj_reach_miss,mj_torque,mj_valid,selection
+easy,easy_named,claude,3,13,3,0.1666666666666666,10.571279691150002,3.1808332350817365,0.19999999999999996,12.925121811810355,True,"min Euclidean distance to ideal in normalised toy objectives, over all reps of this prompt"
+easy,easy_named,gemini,3,13,3,0.3666666666666667,9.680799357,1.9104380398581144,0.4,11.395379707472934,True,"min Euclidean distance to ideal in normalised toy objectives, over all reps of this prompt"
+easy,easy_named,gpt,2,17,3,0.4,9.619548660000005,1.7425316019642971,0.43333333333333335,10.10401472506155,True,"min Euclidean distance to ideal in normalised toy objectives, over all reps of this prompt"
+medium,medium_named,claude,1,10,3,0.1333333333333333,13.698723141900002,4.294422964947692,0.30000000000000004,11.232875149304238,True,"min Euclidean distance to ideal in normalised toy objectives, over all reps of this prompt"
+medium,medium_named,gemini,1,13,3,0.2666666666666667,12.306161759400002,3.747017394122742,0.33333333333333337,12.341946149508416,True,"min Euclidean distance to ideal in normalised toy objectives, over all reps of this prompt"
+medium,medium_named,gpt,1,6,3,0.2666666666666667,12.8552963256,3.587942656702891,0.30000000000000004,10.576489143758266,True,"min Euclidean distance to ideal in normalised toy objectives, over all reps of this prompt"

@@ -1,0 +1,49 @@
+metric,regime,budget,winner,winner_value,runner_up,ranking
+gap1.1 (baseline),easy_mj,50,botorch_nehvi_q1,0.11518649803728438,botorch_nehvi_q5,botorch_nehvi_q1 > botorch_nehvi_q5 > sa_nsga2 > gp_bo > pymoo_tuned > random
+gap1.1 (baseline),easy_mj,100,botorch_nehvi_q5,0.07074057352930987,botorch_nehvi_q1,botorch_nehvi_q5 > botorch_nehvi_q1 > sa_nsga2 > gp_bo > pymoo_tuned > random
+gap1.1 (baseline),easy_mj,200,botorch_nehvi_q5,0.05051816381592429,botorch_nehvi_q1,botorch_nehvi_q5 > botorch_nehvi_q1 > sa_nsga2 > gp_bo > pymoo_tuned > random
+gap1.1 (baseline),easy_mj,500,botorch_nehvi_q1,0.03140233130924054,botorch_nehvi_q5,botorch_nehvi_q1 > botorch_nehvi_q5 > sa_nsga2 > gp_bo > pymoo_tuned > random
+gap1.1 (baseline),gripper,50,botorch_nehvi_q5,0.018706687845523873,botorch_nehvi_q1,botorch_nehvi_q5 > botorch_nehvi_q1 > sa_nsga2 > gp_bo > pymoo_tuned > random
+gap1.1 (baseline),gripper,100,sa_nsga2,0.011939601407088284,botorch_nehvi_q5,sa_nsga2 > botorch_nehvi_q5 > botorch_nehvi_q1 > gp_bo > pymoo_tuned > random
+gap1.1 (baseline),gripper,200,sa_nsga2,0.007352814671274977,botorch_nehvi_q1,sa_nsga2 > botorch_nehvi_q1 > botorch_nehvi_q5 > pymoo_tuned > gp_bo > random
+gap1.1 (baseline),gripper,500,pymoo_tuned,0.004336776683491162,sa_nsga2,pymoo_tuned > sa_nsga2 > gp_bo > botorch_nehvi_q1 > botorch_nehvi_q5 > random
+gap1.1 (baseline),medium_mj,50,sa_nsga2,0.2400872998492229,botorch_nehvi_q1,sa_nsga2 > botorch_nehvi_q1 > botorch_nehvi_q5 > gp_bo > pymoo_tuned > random
+gap1.1 (baseline),medium_mj,100,botorch_nehvi_q1,0.16844057976620136,sa_nsga2,botorch_nehvi_q1 > sa_nsga2 > botorch_nehvi_q5 > gp_bo > pymoo_tuned > random
+gap1.1 (baseline),medium_mj,200,botorch_nehvi_q1,0.11788242527213826,sa_nsga2,botorch_nehvi_q1 > sa_nsga2 > botorch_nehvi_q5 > pymoo_tuned > gp_bo > random
+gap1.1 (baseline),medium_mj,500,botorch_nehvi_q1,0.06539094096981904,sa_nsga2,botorch_nehvi_q1 > sa_nsga2 > botorch_nehvi_q5 > pymoo_tuned > gp_bo > random
+gap1.1 (baseline),spatial,50,sa_nsga2,0.3059352167607739,pymoo_tuned,sa_nsga2 > pymoo_tuned > botorch_nehvi_q1 > botorch_nehvi_q5 > gp_bo > random
+gap1.1 (baseline),spatial,100,sa_nsga2,0.21572384980015524,pymoo_tuned,sa_nsga2 > pymoo_tuned > botorch_nehvi_q1 > random > botorch_nehvi_q5 > gp_bo
+gap1.1 (baseline),spatial,200,sa_nsga2,0.1671572823412461,pymoo_tuned,sa_nsga2 > pymoo_tuned > botorch_nehvi_q1 > random > botorch_nehvi_q5 > gp_bo
+gap1.1 (baseline),spatial,500,sa_nsga2,0.09677750332175,pymoo_tuned,sa_nsga2 > pymoo_tuned > botorch_nehvi_q1 > botorch_nehvi_q5 > random > gp_bo
+IGD+,easy_mj,50,botorch_nehvi_q1,0.04908761287744105,botorch_nehvi_q5,botorch_nehvi_q1 > botorch_nehvi_q5 > sa_nsga2 > gp_bo > pymoo_tuned > random
+IGD+,easy_mj,100,botorch_nehvi_q5,0.03369451226158095,botorch_nehvi_q1,botorch_nehvi_q5 > botorch_nehvi_q1 > sa_nsga2 > gp_bo > pymoo_tuned > random
+IGD+,easy_mj,200,botorch_nehvi_q1,0.024993085504846184,botorch_nehvi_q5,botorch_nehvi_q1 > botorch_nehvi_q5 > sa_nsga2 > gp_bo > pymoo_tuned > random
+IGD+,easy_mj,500,botorch_nehvi_q1,0.017301189957057636,botorch_nehvi_q5,botorch_nehvi_q1 > botorch_nehvi_q5 > sa_nsga2 > gp_bo > pymoo_tuned > random
+IGD+,gripper,50,botorch_nehvi_q5,0.038730799854936895,botorch_nehvi_q1,botorch_nehvi_q5 > botorch_nehvi_q1 > sa_nsga2 > gp_bo > pymoo_tuned > random
+IGD+,gripper,100,botorch_nehvi_q5,0.035120323600057166,botorch_nehvi_q1,botorch_nehvi_q5 > botorch_nehvi_q1 > sa_nsga2 > gp_bo > pymoo_tuned > random
+IGD+,gripper,200,sa_nsga2,0.02651422800102262,botorch_nehvi_q1,sa_nsga2 > botorch_nehvi_q1 > gp_bo > botorch_nehvi_q5 > pymoo_tuned > random
+IGD+,gripper,500,pymoo_tuned,0.017596325643395586,sa_nsga2,pymoo_tuned > sa_nsga2 > gp_bo > botorch_nehvi_q1 > botorch_nehvi_q5 > random
+IGD+,medium_mj,50,sa_nsga2,0.10141007977507091,botorch_nehvi_q1,sa_nsga2 > botorch_nehvi_q1 > random > botorch_nehvi_q5 > gp_bo > pymoo_tuned
+IGD+,medium_mj,100,botorch_nehvi_q1,0.0731169108948865,sa_nsga2,botorch_nehvi_q1 > sa_nsga2 > botorch_nehvi_q5 > pymoo_tuned > gp_bo > random
+IGD+,medium_mj,200,botorch_nehvi_q1,0.05118395448339856,sa_nsga2,botorch_nehvi_q1 > sa_nsga2 > pymoo_tuned > botorch_nehvi_q5 > gp_bo > random
+IGD+,medium_mj,500,botorch_nehvi_q1,0.02947301524922219,botorch_nehvi_q5,botorch_nehvi_q1 > botorch_nehvi_q5 > sa_nsga2 > pymoo_tuned > gp_bo > random
+IGD+,spatial,50,pymoo_tuned,0.13830636329674478,sa_nsga2,pymoo_tuned > sa_nsga2 > botorch_nehvi_q1 > gp_bo > botorch_nehvi_q5 > random
+IGD+,spatial,100,sa_nsga2,0.09852837368942435,pymoo_tuned,sa_nsga2 > pymoo_tuned > botorch_nehvi_q1 > random > botorch_nehvi_q5 > gp_bo
+IGD+,spatial,200,pymoo_tuned,0.07629671748125713,sa_nsga2,pymoo_tuned > sa_nsga2 > botorch_nehvi_q1 > random > botorch_nehvi_q5 > gp_bo
+IGD+,spatial,500,sa_nsga2,0.04562321073685982,pymoo_tuned,sa_nsga2 > pymoo_tuned > botorch_nehvi_q1 > botorch_nehvi_q5 > random > gp_bo
+gap at ref 1.2,easy_mj,50,botorch_nehvi_q1,0.09948573271714527,botorch_nehvi_q5,botorch_nehvi_q1 > botorch_nehvi_q5 > sa_nsga2 > gp_bo > pymoo_tuned > random
+gap at ref 1.2,easy_mj,100,botorch_nehvi_q5,0.05995896205125326,botorch_nehvi_q1,botorch_nehvi_q5 > botorch_nehvi_q1 > sa_nsga2 > gp_bo > pymoo_tuned > random
+gap at ref 1.2,easy_mj,200,botorch_nehvi_q5,0.042279528799020395,botorch_nehvi_q1,botorch_nehvi_q5 > botorch_nehvi_q1 > sa_nsga2 > gp_bo > pymoo_tuned > random
+gap at ref 1.2,easy_mj,500,botorch_nehvi_q1,0.026205651452747704,botorch_nehvi_q5,botorch_nehvi_q1 > botorch_nehvi_q5 > sa_nsga2 > gp_bo > pymoo_tuned > random
+gap at ref 1.2,gripper,50,botorch_nehvi_q5,0.015628315779927137,botorch_nehvi_q1,botorch_nehvi_q5 > botorch_nehvi_q1 > sa_nsga2 > gp_bo > pymoo_tuned > random
+gap at ref 1.2,gripper,100,sa_nsga2,0.009923046831320104,botorch_nehvi_q5,sa_nsga2 > botorch_nehvi_q5 > botorch_nehvi_q1 > gp_bo > pymoo_tuned > random
+gap at ref 1.2,gripper,200,sa_nsga2,0.006140149266317818,botorch_nehvi_q1,sa_nsga2 > botorch_nehvi_q1 > botorch_nehvi_q5 > pymoo_tuned > gp_bo > random
+gap at ref 1.2,gripper,500,pymoo_tuned,0.0036255888926147507,sa_nsga2,pymoo_tuned > sa_nsga2 > gp_bo > botorch_nehvi_q1 > botorch_nehvi_q5 > random
+gap at ref 1.2,medium_mj,50,sa_nsga2,0.2024048540055551,botorch_nehvi_q1,sa_nsga2 > botorch_nehvi_q1 > botorch_nehvi_q5 > gp_bo > pymoo_tuned > random
+gap at ref 1.2,medium_mj,100,sa_nsga2,0.1413890404689283,botorch_nehvi_q1,sa_nsga2 > botorch_nehvi_q1 > botorch_nehvi_q5 > gp_bo > pymoo_tuned > random
+gap at ref 1.2,medium_mj,200,botorch_nehvi_q1,0.09874398882961136,sa_nsga2,botorch_nehvi_q1 > sa_nsga2 > botorch_nehvi_q5 > pymoo_tuned > gp_bo > random
+gap at ref 1.2,medium_mj,500,sa_nsga2,0.054402548446290555,botorch_nehvi_q1,sa_nsga2 > botorch_nehvi_q1 > botorch_nehvi_q5 > pymoo_tuned > gp_bo > random
+gap at ref 1.2,spatial,50,sa_nsga2,0.2690862740566985,pymoo_tuned,sa_nsga2 > pymoo_tuned > botorch_nehvi_q1 > botorch_nehvi_q5 > gp_bo > random
+gap at ref 1.2,spatial,100,sa_nsga2,0.18683414769469536,pymoo_tuned,sa_nsga2 > pymoo_tuned > botorch_nehvi_q1 > random > botorch_nehvi_q5 > gp_bo
+gap at ref 1.2,spatial,200,sa_nsga2,0.14405636586074771,pymoo_tuned,sa_nsga2 > pymoo_tuned > botorch_nehvi_q1 > random > botorch_nehvi_q5 > gp_bo
+gap at ref 1.2,spatial,500,sa_nsga2,0.0831858285169375,pymoo_tuned,sa_nsga2 > pymoo_tuned > botorch_nehvi_q1 > botorch_nehvi_q5 > random > gp_bo

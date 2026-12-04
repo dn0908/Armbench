@@ -1,0 +1,3 @@
+regime,n,valid_share,reach_abs_diff_mean,reach_within_0p1,reach_spearman,torque_spearman,torque_ratio_mj_over_toy,sag_identical
+easy,100,1.0,0.004666666666666665,1.0,0.9942284388821835,0.9293009300930093,1.1952251462545231,True
+medium,100,1.0,0.063,0.77,0.974556893036214,0.9832223222322231,1.0684972552636192,True

@@ -1,0 +1,157 @@
+regime,candidate,baseline,crossover_cost_s,explanation
+easy,botorch_ehvi_q1,botorch_ehvi_q5,never,"never: botorch_ehvi_q1 reaches HV 1.018 after all 200 sims, not above botorch_ehvi_q5's 1.024; even with free overhead it never beats botorch_ehvi_q5's final HV"
+easy,botorch_ehvi_q1,botorch_nehvi_q1,never,"never: botorch_ehvi_q1 reaches HV 1.018 after all 200 sims, not above botorch_nehvi_q1's 1.038; even with free overhead it never beats botorch_nehvi_q1's final HV"
+easy,botorch_ehvi_q1,botorch_nehvi_q5,never,"never: botorch_ehvi_q1 reaches HV 1.018 after all 200 sims, not above botorch_nehvi_q5's 1.039; even with free overhead it never beats botorch_nehvi_q5's final HV"
+easy,botorch_ehvi_q1,gp_bo,1.9952623149688808,botorch_ehvi_q1 (HV 1.018) beats gp_bo (HV 1.003) once a simulation costs more than 2 s
+easy,botorch_ehvi_q1,nsga2_p10,0.18836490894898,botorch_ehvi_q1 (HV 1.018) beats nsga2_p10 (HV 0.923) once a simulation costs more than 0.188 s
+easy,botorch_ehvi_q1,nsga2_p20,0.26607250597988114,botorch_ehvi_q1 (HV 1.018) beats nsga2_p20 (HV 0.944) once a simulation costs more than 0.266 s
+easy,botorch_ehvi_q1,nsga2_p50,0.12589254117941676,botorch_ehvi_q1 (HV 1.018) beats nsga2_p50 (HV 0.907) once a simulation costs more than 0.126 s
+easy,botorch_ehvi_q1,nsga2_tuned,0.5308844442309885,botorch_ehvi_q1 (HV 1.018) beats nsga2_tuned (HV 0.976) once a simulation costs more than 0.531 s
+easy,botorch_ehvi_q1,pymoo_p20,0.12589254117941676,botorch_ehvi_q1 (HV 1.018) beats pymoo_p20 (HV 0.900) once a simulation costs more than 0.126 s
+easy,botorch_ehvi_q1,pymoo_tuned,0.5308844442309885,botorch_ehvi_q1 (HV 1.018) beats pymoo_tuned (HV 0.973) once a simulation costs more than 0.531 s
+easy,botorch_ehvi_q1,random,0.06683439175686148,botorch_ehvi_q1 (HV 1.018) beats random (HV 0.850) once a simulation costs more than 0.0668 s
+easy,botorch_ehvi_q1,sa_nsga2,never,"never: botorch_ehvi_q1 reaches HV 1.018 after all 200 sims, not above sa_nsga2's 1.019; even with free overhead it never beats sa_nsga2's final HV"
+easy,botorch_ehvi_q5,botorch_ehvi_q1,0.0,always: botorch_ehvi_q5 wins even at c=0 (HV 1.024 > 1.018 at equal or less wall-clock)
+easy,botorch_ehvi_q5,botorch_nehvi_q1,never,"never: botorch_ehvi_q5 reaches HV 1.024 after all 200 sims, not above botorch_nehvi_q1's 1.038; even with free overhead it never beats botorch_nehvi_q1's final HV"
+easy,botorch_ehvi_q5,botorch_nehvi_q5,never,"never: botorch_ehvi_q5 reaches HV 1.024 after all 200 sims, not above botorch_nehvi_q5's 1.039; even with free overhead it never beats botorch_nehvi_q5's final HV"
+easy,botorch_ehvi_q5,gp_bo,0.8912509381337459,botorch_ehvi_q5 (HV 1.024) beats gp_bo (HV 1.003) once a simulation costs more than 0.891 s
+easy,botorch_ehvi_q5,nsga2_p10,0.1778279410038923,botorch_ehvi_q5 (HV 1.024) beats nsga2_p10 (HV 0.923) once a simulation costs more than 0.178 s
+easy,botorch_ehvi_q5,nsga2_p20,0.23713737056616552,botorch_ehvi_q5 (HV 1.024) beats nsga2_p20 (HV 0.944) once a simulation costs more than 0.237 s
+easy,botorch_ehvi_q5,nsga2_p50,0.11220184543019641,botorch_ehvi_q5 (HV 1.024) beats nsga2_p50 (HV 0.907) once a simulation costs more than 0.112 s
+easy,botorch_ehvi_q5,nsga2_tuned,0.3981071705534973,botorch_ehvi_q5 (HV 1.024) beats nsga2_tuned (HV 0.976) once a simulation costs more than 0.398 s
+easy,botorch_ehvi_q5,pymoo_p20,0.11220184543019641,botorch_ehvi_q5 (HV 1.024) beats pymoo_p20 (HV 0.900) once a simulation costs more than 0.112 s
+easy,botorch_ehvi_q5,pymoo_tuned,0.3981071705534973,botorch_ehvi_q5 (HV 1.024) beats pymoo_tuned (HV 0.973) once a simulation costs more than 0.398 s
+easy,botorch_ehvi_q5,random,0.05956621435290106,botorch_ehvi_q5 (HV 1.024) beats random (HV 0.850) once a simulation costs more than 0.0596 s
+easy,botorch_ehvi_q5,sa_nsga2,7.498942093324558,botorch_ehvi_q5 (HV 1.024) beats sa_nsga2 (HV 1.019) once a simulation costs more than 7.5 s
+easy,botorch_nehvi_q1,botorch_ehvi_q1,0.0,always: botorch_nehvi_q1 wins even at c=0 (HV 1.038 > 1.018 at equal or less wall-clock)
+easy,botorch_nehvi_q1,botorch_ehvi_q5,0.0,always: botorch_nehvi_q1 wins even at c=0 (HV 1.038 > 1.024 at equal or less wall-clock)
+easy,botorch_nehvi_q1,botorch_nehvi_q5,never,"never: botorch_nehvi_q1 reaches HV 1.038 after all 200 sims, not above botorch_nehvi_q5's 1.039; even with free overhead it never beats botorch_nehvi_q5's final HV"
+easy,botorch_nehvi_q1,gp_bo,0.8413951416451956,botorch_nehvi_q1 (HV 1.038) beats gp_bo (HV 1.003) once a simulation costs more than 0.841 s
+easy,botorch_nehvi_q1,nsga2_p10,0.18836490894898,botorch_nehvi_q1 (HV 1.038) beats nsga2_p10 (HV 0.923) once a simulation costs more than 0.188 s
+easy,botorch_nehvi_q1,nsga2_p20,0.26607250597988114,botorch_nehvi_q1 (HV 1.038) beats nsga2_p20 (HV 0.944) once a simulation costs more than 0.266 s
+easy,botorch_nehvi_q1,nsga2_p50,0.12589254117941676,botorch_nehvi_q1 (HV 1.038) beats nsga2_p50 (HV 0.907) once a simulation costs more than 0.126 s
+easy,botorch_nehvi_q1,nsga2_tuned,0.4216965034285822,botorch_nehvi_q1 (HV 1.038) beats nsga2_tuned (HV 0.976) once a simulation costs more than 0.422 s
+easy,botorch_nehvi_q1,pymoo_p20,0.12589254117941676,botorch_nehvi_q1 (HV 1.038) beats pymoo_p20 (HV 0.900) once a simulation costs more than 0.126 s
+easy,botorch_nehvi_q1,pymoo_tuned,0.4216965034285822,botorch_nehvi_q1 (HV 1.038) beats pymoo_tuned (HV 0.973) once a simulation costs more than 0.422 s
+easy,botorch_nehvi_q1,random,0.06683439175686148,botorch_nehvi_q1 (HV 1.038) beats random (HV 0.850) once a simulation costs more than 0.0668 s
+easy,botorch_nehvi_q1,sa_nsga2,1.9952623149688808,botorch_nehvi_q1 (HV 1.038) beats sa_nsga2 (HV 1.019) once a simulation costs more than 2 s
+easy,botorch_nehvi_q5,botorch_ehvi_q1,0.0,always: botorch_nehvi_q5 wins even at c=0 (HV 1.039 > 1.018 at equal or less wall-clock)
+easy,botorch_nehvi_q5,botorch_ehvi_q5,0.0,always: botorch_nehvi_q5 wins even at c=0 (HV 1.039 > 1.024 at equal or less wall-clock)
+easy,botorch_nehvi_q5,botorch_nehvi_q1,0.0,always: botorch_nehvi_q5 wins even at c=0 (HV 1.039 > 1.038 at equal or less wall-clock)
+easy,botorch_nehvi_q5,gp_bo,0.7943282347242822,botorch_nehvi_q5 (HV 1.039) beats gp_bo (HV 1.003) once a simulation costs more than 0.794 s
+easy,botorch_nehvi_q5,nsga2_p10,0.1778279410038923,botorch_nehvi_q5 (HV 1.039) beats nsga2_p10 (HV 0.923) once a simulation costs more than 0.178 s
+easy,botorch_nehvi_q5,nsga2_p20,0.23713737056616552,botorch_nehvi_q5 (HV 1.039) beats nsga2_p20 (HV 0.944) once a simulation costs more than 0.237 s
+easy,botorch_nehvi_q5,nsga2_p50,0.1778279410038923,botorch_nehvi_q5 (HV 1.039) beats nsga2_p50 (HV 0.907) once a simulation costs more than 0.178 s
+easy,botorch_nehvi_q5,nsga2_tuned,0.3981071705534973,botorch_nehvi_q5 (HV 1.039) beats nsga2_tuned (HV 0.976) once a simulation costs more than 0.398 s
+easy,botorch_nehvi_q5,pymoo_p20,0.11220184543019641,botorch_nehvi_q5 (HV 1.039) beats pymoo_p20 (HV 0.900) once a simulation costs more than 0.112 s
+easy,botorch_nehvi_q5,pymoo_tuned,0.3981071705534973,botorch_nehvi_q5 (HV 1.039) beats pymoo_tuned (HV 0.973) once a simulation costs more than 0.398 s
+easy,botorch_nehvi_q5,random,0.05956621435290106,botorch_nehvi_q5 (HV 1.039) beats random (HV 0.850) once a simulation costs more than 0.0596 s
+easy,botorch_nehvi_q5,sa_nsga2,1.584893192461114,botorch_nehvi_q5 (HV 1.039) beats sa_nsga2 (HV 1.019) once a simulation costs more than 1.58 s
+easy,gp_bo,botorch_ehvi_q1,never,"never: gp_bo reaches HV 1.003 after all 200 sims, not above botorch_ehvi_q1's 1.018; even with free overhead it never beats botorch_ehvi_q1's final HV"
+easy,gp_bo,botorch_ehvi_q5,never,"never: gp_bo reaches HV 1.003 after all 200 sims, not above botorch_ehvi_q5's 1.024; even with free overhead it never beats botorch_ehvi_q5's final HV"
+easy,gp_bo,botorch_nehvi_q1,never,"never: gp_bo reaches HV 1.003 after all 200 sims, not above botorch_nehvi_q1's 1.038; even with free overhead it never beats botorch_nehvi_q1's final HV"
+easy,gp_bo,botorch_nehvi_q5,never,"never: gp_bo reaches HV 1.003 after all 200 sims, not above botorch_nehvi_q5's 1.039; even with free overhead it never beats botorch_nehvi_q5's final HV"
+easy,gp_bo,nsga2_p10,0.006683439175686149,gp_bo (HV 1.003) beats nsga2_p10 (HV 0.923) once a simulation costs more than 0.00668 s
+easy,gp_bo,nsga2_p20,0.010592537251772892,gp_bo (HV 1.003) beats nsga2_p20 (HV 0.944) once a simulation costs more than 0.0106 s
+easy,gp_bo,nsga2_p50,0.0047315125896148025,gp_bo (HV 1.003) beats nsga2_p50 (HV 0.907) once a simulation costs more than 0.00473 s
+easy,gp_bo,nsga2_tuned,0.039810717055349734,gp_bo (HV 1.003) beats nsga2_tuned (HV 0.976) once a simulation costs more than 0.0398 s
+easy,gp_bo,pymoo_p20,0.003758374042884443,gp_bo (HV 1.003) beats pymoo_p20 (HV 0.900) once a simulation costs more than 0.00376 s
+easy,gp_bo,pymoo_tuned,0.03349654391578278,gp_bo (HV 1.003) beats pymoo_tuned (HV 0.973) once a simulation costs more than 0.0335 s
+easy,gp_bo,random,0.0021134890398366475,gp_bo (HV 1.003) beats random (HV 0.850) once a simulation costs more than 0.00211 s
+easy,gp_bo,sa_nsga2,never,"never: gp_bo reaches HV 1.003 after all 200 sims, not above sa_nsga2's 1.019; even with free overhead it never beats sa_nsga2's final HV"
+easy,nsga2_p10,botorch_ehvi_q1,never,"never: nsga2_p10 reaches HV 0.923 after all 200 sims, not above botorch_ehvi_q1's 1.018; even with free overhead it never beats botorch_ehvi_q1's final HV"
+easy,nsga2_p10,botorch_ehvi_q5,never,"never: nsga2_p10 reaches HV 0.923 after all 200 sims, not above botorch_ehvi_q5's 1.024; even with free overhead it never beats botorch_ehvi_q5's final HV"
+easy,nsga2_p10,botorch_nehvi_q1,never,"never: nsga2_p10 reaches HV 0.923 after all 200 sims, not above botorch_nehvi_q1's 1.038; even with free overhead it never beats botorch_nehvi_q1's final HV"
+easy,nsga2_p10,botorch_nehvi_q5,never,"never: nsga2_p10 reaches HV 0.923 after all 200 sims, not above botorch_nehvi_q5's 1.039; even with free overhead it never beats botorch_nehvi_q5's final HV"
+easy,nsga2_p10,gp_bo,never,"never: nsga2_p10 reaches HV 0.923 after all 200 sims, not above gp_bo's 1.003; even with free overhead it never beats gp_bo's final HV"
+easy,nsga2_p10,nsga2_p20,never,"never: nsga2_p10 reaches HV 0.923 after all 200 sims, not above nsga2_p20's 0.944; even with free overhead it never beats nsga2_p20's final HV"
+easy,nsga2_p10,nsga2_p50,0.0,always: nsga2_p10 wins even at c=0 (HV 0.923 > 0.907 at equal or less wall-clock)
+easy,nsga2_p10,nsga2_tuned,never,"never: nsga2_p10 reaches HV 0.923 after all 200 sims, not above nsga2_tuned's 0.976; even with free overhead it never beats nsga2_tuned's final HV"
+easy,nsga2_p10,pymoo_p20,0.0,always: nsga2_p10 wins even at c=0 (HV 0.923 > 0.900 at equal or less wall-clock)
+easy,nsga2_p10,pymoo_tuned,never,"never: nsga2_p10 reaches HV 0.923 after all 200 sims, not above pymoo_tuned's 0.973; even with free overhead it never beats pymoo_tuned's final HV"
+easy,nsga2_p10,random,0.0,always: nsga2_p10 wins even at c=0 (HV 0.923 > 0.850 at equal or less wall-clock)
+easy,nsga2_p10,sa_nsga2,never,"never: nsga2_p10 reaches HV 0.923 after all 200 sims, not above sa_nsga2's 1.019; even with free overhead it never beats sa_nsga2's final HV"
+easy,nsga2_p20,botorch_ehvi_q1,never,"never: nsga2_p20 reaches HV 0.944 after all 200 sims, not above botorch_ehvi_q1's 1.018; even with free overhead it never beats botorch_ehvi_q1's final HV"
+easy,nsga2_p20,botorch_ehvi_q5,never,"never: nsga2_p20 reaches HV 0.944 after all 200 sims, not above botorch_ehvi_q5's 1.024; even with free overhead it never beats botorch_ehvi_q5's final HV"
+easy,nsga2_p20,botorch_nehvi_q1,never,"never: nsga2_p20 reaches HV 0.944 after all 200 sims, not above botorch_nehvi_q1's 1.038; even with free overhead it never beats botorch_nehvi_q1's final HV"
+easy,nsga2_p20,botorch_nehvi_q5,never,"never: nsga2_p20 reaches HV 0.944 after all 200 sims, not above botorch_nehvi_q5's 1.039; even with free overhead it never beats botorch_nehvi_q5's final HV"
+easy,nsga2_p20,gp_bo,never,"never: nsga2_p20 reaches HV 0.944 after all 200 sims, not above gp_bo's 1.003; even with free overhead it never beats gp_bo's final HV"
+easy,nsga2_p20,nsga2_p10,0.0,always: nsga2_p20 wins even at c=0 (HV 0.944 > 0.923 at equal or less wall-clock)
+easy,nsga2_p20,nsga2_p50,0.0,always: nsga2_p20 wins even at c=0 (HV 0.944 > 0.907 at equal or less wall-clock)
+easy,nsga2_p20,nsga2_tuned,never,"never: nsga2_p20 reaches HV 0.944 after all 200 sims, not above nsga2_tuned's 0.976; even with free overhead it never beats nsga2_tuned's final HV"
+easy,nsga2_p20,pymoo_p20,0.0,always: nsga2_p20 wins even at c=0 (HV 0.944 > 0.900 at equal or less wall-clock)
+easy,nsga2_p20,pymoo_tuned,never,"never: nsga2_p20 reaches HV 0.944 after all 200 sims, not above pymoo_tuned's 0.973; even with free overhead it never beats pymoo_tuned's final HV"
+easy,nsga2_p20,random,0.0,always: nsga2_p20 wins even at c=0 (HV 0.944 > 0.850 at equal or less wall-clock)
+easy,nsga2_p20,sa_nsga2,never,"never: nsga2_p20 reaches HV 0.944 after all 200 sims, not above sa_nsga2's 1.019; even with free overhead it never beats sa_nsga2's final HV"
+easy,nsga2_p50,botorch_ehvi_q1,never,"never: nsga2_p50 reaches HV 0.907 after all 200 sims, not above botorch_ehvi_q1's 1.018; even with free overhead it never beats botorch_ehvi_q1's final HV"
+easy,nsga2_p50,botorch_ehvi_q5,never,"never: nsga2_p50 reaches HV 0.907 after all 200 sims, not above botorch_ehvi_q5's 1.024; even with free overhead it never beats botorch_ehvi_q5's final HV"
+easy,nsga2_p50,botorch_nehvi_q1,never,"never: nsga2_p50 reaches HV 0.907 after all 200 sims, not above botorch_nehvi_q1's 1.038; even with free overhead it never beats botorch_nehvi_q1's final HV"
+easy,nsga2_p50,botorch_nehvi_q5,never,"never: nsga2_p50 reaches HV 0.907 after all 200 sims, not above botorch_nehvi_q5's 1.039; even with free overhead it never beats botorch_nehvi_q5's final HV"
+easy,nsga2_p50,gp_bo,never,"never: nsga2_p50 reaches HV 0.907 after all 200 sims, not above gp_bo's 1.003; even with free overhead it never beats gp_bo's final HV"
+easy,nsga2_p50,nsga2_p10,never,"never: nsga2_p50 reaches HV 0.907 after all 200 sims, not above nsga2_p10's 0.923; even with free overhead it never beats nsga2_p10's final HV"
+easy,nsga2_p50,nsga2_p20,never,"never: nsga2_p50 reaches HV 0.907 after all 200 sims, not above nsga2_p20's 0.944; even with free overhead it never beats nsga2_p20's final HV"
+easy,nsga2_p50,nsga2_tuned,never,"never: nsga2_p50 reaches HV 0.907 after all 200 sims, not above nsga2_tuned's 0.976; even with free overhead it never beats nsga2_tuned's final HV"
+easy,nsga2_p50,pymoo_p20,0.0,always: nsga2_p50 wins even at c=0 (HV 0.907 > 0.900 at equal or less wall-clock)
+easy,nsga2_p50,pymoo_tuned,never,"never: nsga2_p50 reaches HV 0.907 after all 200 sims, not above pymoo_tuned's 0.973; even with free overhead it never beats pymoo_tuned's final HV"
+easy,nsga2_p50,random,0.0,always: nsga2_p50 wins even at c=0 (HV 0.907 > 0.850 at equal or less wall-clock)
+easy,nsga2_p50,sa_nsga2,never,"never: nsga2_p50 reaches HV 0.907 after all 200 sims, not above sa_nsga2's 1.019; even with free overhead it never beats sa_nsga2's final HV"
+easy,nsga2_tuned,botorch_ehvi_q1,never,"never: nsga2_tuned reaches HV 0.976 after all 200 sims, not above botorch_ehvi_q1's 1.018; even with free overhead it never beats botorch_ehvi_q1's final HV"
+easy,nsga2_tuned,botorch_ehvi_q5,never,"never: nsga2_tuned reaches HV 0.976 after all 200 sims, not above botorch_ehvi_q5's 1.024; even with free overhead it never beats botorch_ehvi_q5's final HV"
+easy,nsga2_tuned,botorch_nehvi_q1,never,"never: nsga2_tuned reaches HV 0.976 after all 200 sims, not above botorch_nehvi_q1's 1.038; even with free overhead it never beats botorch_nehvi_q1's final HV"
+easy,nsga2_tuned,botorch_nehvi_q5,never,"never: nsga2_tuned reaches HV 0.976 after all 200 sims, not above botorch_nehvi_q5's 1.039; even with free overhead it never beats botorch_nehvi_q5's final HV"
+easy,nsga2_tuned,gp_bo,never,"never: nsga2_tuned reaches HV 0.976 after all 200 sims, not above gp_bo's 1.003; even with free overhead it never beats gp_bo's final HV"
+easy,nsga2_tuned,nsga2_p10,0.0,always: nsga2_tuned wins even at c=0 (HV 0.976 > 0.923 at equal or less wall-clock)
+easy,nsga2_tuned,nsga2_p20,0.0,always: nsga2_tuned wins even at c=0 (HV 0.976 > 0.944 at equal or less wall-clock)
+easy,nsga2_tuned,nsga2_p50,0.0,always: nsga2_tuned wins even at c=0 (HV 0.976 > 0.907 at equal or less wall-clock)
+easy,nsga2_tuned,pymoo_p20,0.0,always: nsga2_tuned wins even at c=0 (HV 0.976 > 0.900 at equal or less wall-clock)
+easy,nsga2_tuned,pymoo_tuned,0.0,always: nsga2_tuned wins even at c=0 (HV 0.976 > 0.973 at equal or less wall-clock)
+easy,nsga2_tuned,random,0.0,always: nsga2_tuned wins even at c=0 (HV 0.976 > 0.850 at equal or less wall-clock)
+easy,nsga2_tuned,sa_nsga2,never,"never: nsga2_tuned reaches HV 0.976 after all 200 sims, not above sa_nsga2's 1.019; even with free overhead it never beats sa_nsga2's final HV"
+easy,pymoo_p20,botorch_ehvi_q1,never,"never: pymoo_p20 reaches HV 0.900 after all 200 sims, not above botorch_ehvi_q1's 1.018; even with free overhead it never beats botorch_ehvi_q1's final HV"
+easy,pymoo_p20,botorch_ehvi_q5,never,"never: pymoo_p20 reaches HV 0.900 after all 200 sims, not above botorch_ehvi_q5's 1.024; even with free overhead it never beats botorch_ehvi_q5's final HV"
+easy,pymoo_p20,botorch_nehvi_q1,never,"never: pymoo_p20 reaches HV 0.900 after all 200 sims, not above botorch_nehvi_q1's 1.038; even with free overhead it never beats botorch_nehvi_q1's final HV"
+easy,pymoo_p20,botorch_nehvi_q5,never,"never: pymoo_p20 reaches HV 0.900 after all 200 sims, not above botorch_nehvi_q5's 1.039; even with free overhead it never beats botorch_nehvi_q5's final HV"
+easy,pymoo_p20,gp_bo,never,"never: pymoo_p20 reaches HV 0.900 after all 200 sims, not above gp_bo's 1.003; even with free overhead it never beats gp_bo's final HV"
+easy,pymoo_p20,nsga2_p10,never,"never: pymoo_p20 reaches HV 0.900 after all 200 sims, not above nsga2_p10's 0.923; even with free overhead it never beats nsga2_p10's final HV"
+easy,pymoo_p20,nsga2_p20,never,"never: pymoo_p20 reaches HV 0.900 after all 200 sims, not above nsga2_p20's 0.944; even with free overhead it never beats nsga2_p20's final HV"
+easy,pymoo_p20,nsga2_p50,never,"never: pymoo_p20 reaches HV 0.900 after all 200 sims, not above nsga2_p50's 0.907; even with free overhead it never beats nsga2_p50's final HV"
+easy,pymoo_p20,nsga2_tuned,never,"never: pymoo_p20 reaches HV 0.900 after all 200 sims, not above nsga2_tuned's 0.976; even with free overhead it never beats nsga2_tuned's final HV"
+easy,pymoo_p20,pymoo_tuned,never,"never: pymoo_p20 reaches HV 0.900 after all 200 sims, not above pymoo_tuned's 0.973; even with free overhead it never beats pymoo_tuned's final HV"
+easy,pymoo_p20,random,0.0,always: pymoo_p20 wins even at c=0 (HV 0.900 > 0.850 at equal or less wall-clock)
+easy,pymoo_p20,sa_nsga2,never,"never: pymoo_p20 reaches HV 0.900 after all 200 sims, not above sa_nsga2's 1.019; even with free overhead it never beats sa_nsga2's final HV"
+easy,pymoo_tuned,botorch_ehvi_q1,never,"never: pymoo_tuned reaches HV 0.973 after all 200 sims, not above botorch_ehvi_q1's 1.018; even with free overhead it never beats botorch_ehvi_q1's final HV"
+easy,pymoo_tuned,botorch_ehvi_q5,never,"never: pymoo_tuned reaches HV 0.973 after all 200 sims, not above botorch_ehvi_q5's 1.024; even with free overhead it never beats botorch_ehvi_q5's final HV"
+easy,pymoo_tuned,botorch_nehvi_q1,never,"never: pymoo_tuned reaches HV 0.973 after all 200 sims, not above botorch_nehvi_q1's 1.038; even with free overhead it never beats botorch_nehvi_q1's final HV"
+easy,pymoo_tuned,botorch_nehvi_q5,never,"never: pymoo_tuned reaches HV 0.973 after all 200 sims, not above botorch_nehvi_q5's 1.039; even with free overhead it never beats botorch_nehvi_q5's final HV"
+easy,pymoo_tuned,gp_bo,never,"never: pymoo_tuned reaches HV 0.973 after all 200 sims, not above gp_bo's 1.003; even with free overhead it never beats gp_bo's final HV"
+easy,pymoo_tuned,nsga2_p10,0.0,always: pymoo_tuned wins even at c=0 (HV 0.973 > 0.923 at equal or less wall-clock)
+easy,pymoo_tuned,nsga2_p20,0.0,always: pymoo_tuned wins even at c=0 (HV 0.973 > 0.944 at equal or less wall-clock)
+easy,pymoo_tuned,nsga2_p50,0.0,always: pymoo_tuned wins even at c=0 (HV 0.973 > 0.907 at equal or less wall-clock)
+easy,pymoo_tuned,nsga2_tuned,never,"never: pymoo_tuned reaches HV 0.973 after all 200 sims, not above nsga2_tuned's 0.976; even with free overhead it never beats nsga2_tuned's final HV"
+easy,pymoo_tuned,pymoo_p20,0.0,always: pymoo_tuned wins even at c=0 (HV 0.973 > 0.900 at equal or less wall-clock)
+easy,pymoo_tuned,random,0.0,always: pymoo_tuned wins even at c=0 (HV 0.973 > 0.850 at equal or less wall-clock)
+easy,pymoo_tuned,sa_nsga2,never,"never: pymoo_tuned reaches HV 0.973 after all 200 sims, not above sa_nsga2's 1.019; even with free overhead it never beats sa_nsga2's final HV"
+easy,random,botorch_ehvi_q1,never,"never: random reaches HV 0.850 after all 200 sims, not above botorch_ehvi_q1's 1.018; even with free overhead it never beats botorch_ehvi_q1's final HV"
+easy,random,botorch_ehvi_q5,never,"never: random reaches HV 0.850 after all 200 sims, not above botorch_ehvi_q5's 1.024; even with free overhead it never beats botorch_ehvi_q5's final HV"
+easy,random,botorch_nehvi_q1,never,"never: random reaches HV 0.850 after all 200 sims, not above botorch_nehvi_q1's 1.038; even with free overhead it never beats botorch_nehvi_q1's final HV"
+easy,random,botorch_nehvi_q5,never,"never: random reaches HV 0.850 after all 200 sims, not above botorch_nehvi_q5's 1.039; even with free overhead it never beats botorch_nehvi_q5's final HV"
+easy,random,gp_bo,never,"never: random reaches HV 0.850 after all 200 sims, not above gp_bo's 1.003; even with free overhead it never beats gp_bo's final HV"
+easy,random,nsga2_p10,never,"never: random reaches HV 0.850 after all 200 sims, not above nsga2_p10's 0.923; even with free overhead it never beats nsga2_p10's final HV"
+easy,random,nsga2_p20,never,"never: random reaches HV 0.850 after all 200 sims, not above nsga2_p20's 0.944; even with free overhead it never beats nsga2_p20's final HV"
+easy,random,nsga2_p50,never,"never: random reaches HV 0.850 after all 200 sims, not above nsga2_p50's 0.907; even with free overhead it never beats nsga2_p50's final HV"
+easy,random,nsga2_tuned,never,"never: random reaches HV 0.850 after all 200 sims, not above nsga2_tuned's 0.976; even with free overhead it never beats nsga2_tuned's final HV"
+easy,random,pymoo_p20,never,"never: random reaches HV 0.850 after all 200 sims, not above pymoo_p20's 0.900; even with free overhead it never beats pymoo_p20's final HV"
+easy,random,pymoo_tuned,never,"never: random reaches HV 0.850 after all 200 sims, not above pymoo_tuned's 0.973; even with free overhead it never beats pymoo_tuned's final HV"
+easy,random,sa_nsga2,never,"never: random reaches HV 0.850 after all 200 sims, not above sa_nsga2's 1.019; even with free overhead it never beats sa_nsga2's final HV"
+easy,sa_nsga2,botorch_ehvi_q1,0.0,always: sa_nsga2 wins even at c=0 (HV 1.019 > 1.018 at equal or less wall-clock)
+easy,sa_nsga2,botorch_ehvi_q5,never,"never: sa_nsga2 reaches HV 1.019 after all 200 sims, not above botorch_ehvi_q5's 1.024; even with free overhead it never beats botorch_ehvi_q5's final HV"
+easy,sa_nsga2,botorch_nehvi_q1,never,"never: sa_nsga2 reaches HV 1.019 after all 200 sims, not above botorch_nehvi_q1's 1.038; even with free overhead it never beats botorch_nehvi_q1's final HV"
+easy,sa_nsga2,botorch_nehvi_q5,never,"never: sa_nsga2 reaches HV 1.019 after all 200 sims, not above botorch_nehvi_q5's 1.039; even with free overhead it never beats botorch_nehvi_q5's final HV"
+easy,sa_nsga2,gp_bo,0.0,always: sa_nsga2 wins even at c=0 (HV 1.019 > 1.003 at equal or less wall-clock)
+easy,sa_nsga2,nsga2_p10,0.0044668359215096305,sa_nsga2 (HV 1.019) beats nsga2_p10 (HV 0.923) once a simulation costs more than 0.00447 s
+easy,sa_nsga2,nsga2_p20,0.005623413251903491,sa_nsga2 (HV 1.019) beats nsga2_p20 (HV 0.944) once a simulation costs more than 0.00562 s
+easy,sa_nsga2,nsga2_p50,0.003349654391578276,sa_nsga2 (HV 1.019) beats nsga2_p50 (HV 0.907) once a simulation costs more than 0.00335 s
+easy,sa_nsga2,nsga2_tuned,0.011220184543019636,sa_nsga2 (HV 1.019) beats nsga2_tuned (HV 0.976) once a simulation costs more than 0.0112 s
+easy,sa_nsga2,pymoo_p20,0.0026607250597988083,sa_nsga2 (HV 1.019) beats pymoo_p20 (HV 0.900) once a simulation costs more than 0.00266 s
+easy,sa_nsga2,pymoo_tuned,0.011220184543019636,sa_nsga2 (HV 1.019) beats pymoo_tuned (HV 0.973) once a simulation costs more than 0.0112 s
+easy,sa_nsga2,random,0.001412537544622754,sa_nsga2 (HV 1.019) beats random (HV 0.850) once a simulation costs more than 0.00141 s

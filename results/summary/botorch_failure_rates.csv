@@ -1,0 +1,9 @@
+regime,method,attempts,failed_attempt1,failed_after_rerun,rate_attempt1
+easy_mj,botorch_nehvi_q1,10,1,0,0.1
+easy_mj,botorch_nehvi_q5,10,1,0,0.1
+medium_mj,botorch_nehvi_q1,10,2,0,0.2
+medium_mj,botorch_nehvi_q5,10,1,0,0.1
+spatial,botorch_nehvi_q1,5,0,0,0.0
+spatial,botorch_nehvi_q5,5,0,0,0.0
+gripper,botorch_nehvi_q1,10,0,0,0.0
+gripper,botorch_nehvi_q5,10,0,0,0.0

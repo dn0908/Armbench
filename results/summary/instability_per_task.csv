@@ -1,0 +1,5 @@
+regime,headline_sims,penalty_designs,penalty_share,frozen_invalid_share_random3000,unstable_qacc_warnings_logged,per_method
+easy_mj,30000,0,0.0,0.0,0,"{'random': 0, 'sa_nsga2': 0, 'gp_bo': 0, 'pymoo_tuned': 0, 'botorch_nehvi_q1': 0, 'botorch_nehvi_q5': 0}"
+medium_mj,30000,19,0.0006333333333333333,0.0027,0,"{'random': 3, 'sa_nsga2': 3, 'gp_bo': 10, 'pymoo_tuned': 2, 'botorch_nehvi_q1': 0, 'botorch_nehvi_q5': 1}"
+spatial,30000,2215,0.07383333333333333,0.072,0,"{'random': 355, 'sa_nsga2': 280, 'gp_bo': 711, 'pymoo_tuned': 198, 'botorch_nehvi_q1': 309, 'botorch_nehvi_q5': 362}"
+gripper,30000,0,0.0,0.0,3,"{'random': 0, 'sa_nsga2': 0, 'gp_bo': 0, 'pymoo_tuned': 0, 'botorch_nehvi_q1': 0, 'botorch_nehvi_q5': 0}"

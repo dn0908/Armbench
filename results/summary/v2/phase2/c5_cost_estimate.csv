@@ -1,0 +1,25 @@
+model,regime,prompt,round,calls,in_tok,out_tok,usd
+claude-opus,easy,named,1,5,1800,13753,5.292375
+claude-opus,easy,named,2,5,4302,13753,5.480025
+claude-opus,easy,obfuscated,1,5,1800,13753,5.292375
+claude-opus,easy,obfuscated,2,5,4302,13753,5.480025
+claude-opus,medium,named,1,5,2400,13753,5.337375
+claude-opus,medium,named,2,5,6553,13753,5.64885
+claude-opus,medium,obfuscated,1,5,2400,13753,5.337375
+claude-opus,medium,obfuscated,2,5,6553,13753,5.64885
+gpt-6-astra,easy,named,1,5,1800,13753,2.8406
+gpt-6-astra,easy,named,2,5,4302,13753,2.9657
+gpt-6-astra,easy,obfuscated,1,5,1800,13753,2.8406
+gpt-6-astra,easy,obfuscated,2,5,4302,13753,2.9657
+gpt-6-astra,medium,named,1,5,2400,13753,2.8706
+gpt-6-astra,medium,named,2,5,6553,13753,3.07825
+gpt-6-astra,medium,obfuscated,1,5,2400,13753,2.8706
+gpt-6-astra,medium,obfuscated,2,5,6553,13753,3.07825
+gemini (only if API available),easy,named,1,5,1800,9753,1.264125
+gemini (only if API available),easy,named,2,5,4302,9753,1.326675
+gemini (only if API available),easy,obfuscated,1,5,1800,9753,1.264125
+gemini (only if API available),easy,obfuscated,2,5,4302,9753,1.326675
+gemini (only if API available),medium,named,1,5,2400,9753,1.279125
+gemini (only if API available),medium,named,2,5,6553,9753,1.38295
+gemini (only if API available),medium,obfuscated,1,5,2400,9753,1.279125
+gemini (only if API available),medium,obfuscated,2,5,6553,9753,1.38295

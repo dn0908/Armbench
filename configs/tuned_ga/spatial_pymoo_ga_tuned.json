@@ -1,0 +1,9 @@
+{
+  "pop": 20,
+  "eta_c": 5.0,
+  "eta_m": 20.0,
+  "pm_mult": 1.0,
+  "bound_mode": "clip",
+  "tuning_sims": 48000,
+  "tuning_hv_mean": 0.8150287235859064
+}

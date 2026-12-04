@@ -1,0 +1,16 @@
+# Pinned from the environment that produced the results (Python 3.10.12, Linux x86_64). CPU torch is enough for everything except fast BoTorch runs.
+# CPU-only torch wheel:  pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+scikit-learn==1.7.2
+matplotlib==3.10.9
+pillow==12.3.0
+tqdm==4.70.1
+mujoco==3.17.0
+torch==2.14.1
+gpytorch==1.15.2
+botorch==0.16.1
+pymoo==0.6.2
+torch-geometric==2.8.1
+pytest==9.2.0

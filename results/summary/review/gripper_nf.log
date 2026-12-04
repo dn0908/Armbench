@@ -1,0 +1,48 @@
+1189 unique (run, design) pairs to re-evaluate at k=64
+noise-free reference front 172 designs, HV_ref 1.1612006409147069
+ regime           method  budget  n_seeds  gap_mean  gap_ci95  hv_ref  hv_mean  n_nd
+gripper botorch_nehvi_q1      50       10    0.0727    0.0387  1.1612   1.0767   4.2
+gripper botorch_nehvi_q5      50       10    0.0708    0.0276  1.1612   1.0790   3.8
+gripper            gp_bo      50       10    0.0780    0.0261  1.1612   1.0707   7.4
+gripper         sa_nsga2      50       10    0.0580    0.0097  1.1612   1.0938   7.1
+gripper      pymoo_tuned      50       10    0.1186    0.0377  1.1612   1.0235   7.4
+gripper           random      50       10    0.2058    0.0476  1.1612   0.9222   9.0
+gripper botorch_nehvi_q1     100       10    0.0823    0.0338  1.1612   1.0656   4.6
+gripper botorch_nehvi_q5     100       10    0.0852    0.0374  1.1612   1.0623   4.0
+gripper            gp_bo     100       10    0.0992    0.0262  1.1612   1.0460   5.2
+gripper         sa_nsga2     100       10    0.0470    0.0120  1.1612   1.1067   8.5
+gripper      pymoo_tuned     100       10    0.0869    0.0330  1.1612   1.0603   8.9
+gripper           random     100       10    0.1464    0.0227  1.1612   0.9912   9.1
+gripper botorch_nehvi_q1     200       10    0.1259    0.0489  1.1612   1.0150   4.0
+gripper botorch_nehvi_q5     200       10    0.0938    0.0359  1.1612   1.0523   3.8
+gripper            gp_bo     200       10    0.1329    0.0543  1.1612   1.0069   5.7
+gripper         sa_nsga2     200       10    0.1116    0.0891  1.1612   1.0316   8.6
+gripper      pymoo_tuned     200       10    0.0986    0.0325  1.1612   1.0467   9.3
+gripper           random     200       10    0.1130    0.0105  1.1612   1.0299  11.1
+gripper botorch_nehvi_q1     500       10    0.1546    0.0671  1.1612   0.9816   4.6
+gripper botorch_nehvi_q5     500       10    0.1032    0.0301  1.1612   1.0414   4.3
+gripper            gp_bo     500       10    0.1884    0.0614  1.1612   0.9424   5.8
+gripper         sa_nsga2     500       10    0.1565    0.0840  1.1612   0.9794   9.1
+gripper      pymoo_tuned     500       10    0.1783    0.0551  1.1612   0.9541   8.0
+gripper           random     500       10    0.0924    0.0203  1.1612   1.0539  15.3
+ regime  budget           method   reference  n_pairs  mean_diff_gap  diff_ci95     d_z  frac_better  p_wilcoxon  p_holm
+gripper      50 botorch_nehvi_q1 pymoo_tuned       10        -0.0458     0.0593 -0.5532          0.8      0.1055  0.2109
+gripper      50 botorch_nehvi_q5 pymoo_tuned       10        -0.0478     0.0498 -0.6866          0.8      0.0371  0.1113
+gripper      50            gp_bo pymoo_tuned       10        -0.0406     0.0529 -0.5490          0.7      0.1055  0.2109
+gripper      50         sa_nsga2 pymoo_tuned       10        -0.0606     0.0413 -1.0487          1.0      0.0020  0.0098
+gripper      50           random pymoo_tuned       10         0.0872     0.0536  1.1649          0.0      0.0020  0.0098
+gripper     100 botorch_nehvi_q1 pymoo_tuned       10        -0.0046     0.0582 -0.0566          0.6      0.8457  1.0000
+gripper     100 botorch_nehvi_q5 pymoo_tuned       10        -0.0018     0.0406 -0.0309          0.4      0.8457  1.0000
+gripper     100            gp_bo pymoo_tuned       10         0.0123     0.0345  0.2540          0.5      0.4922  1.0000
+gripper     100         sa_nsga2 pymoo_tuned       10        -0.0400     0.0410 -0.6967          0.8      0.0840  0.3359
+gripper     100           random pymoo_tuned       10         0.0595     0.0366  1.1628          0.2      0.0098  0.0488
+gripper     200 botorch_nehvi_q1 pymoo_tuned       10         0.0273     0.0630  0.3104          0.4      0.4316  1.0000
+gripper     200 botorch_nehvi_q5 pymoo_tuned       10        -0.0048     0.0601 -0.0575          0.6      0.9219  1.0000
+gripper     200            gp_bo pymoo_tuned       10         0.0343     0.0617  0.3973          0.4      0.3750  1.0000
+gripper     200         sa_nsga2 pymoo_tuned       10         0.0130     0.1045  0.0890          0.7      0.6953  1.0000
+gripper     200           random pymoo_tuned       10         0.0145     0.0362  0.2854          0.3      0.3223  1.0000
+gripper     500 botorch_nehvi_q1 pymoo_tuned       10        -0.0237     0.0975 -0.1737          0.5      0.9219  1.0000
+gripper     500 botorch_nehvi_q5 pymoo_tuned       10        -0.0752     0.0704 -0.7641          0.8      0.0488  0.1953
+gripper     500            gp_bo pymoo_tuned       10         0.0101     0.0923  0.0783          0.4      0.7695  1.0000
+gripper     500         sa_nsga2 pymoo_tuned       10        -0.0218     0.1093 -0.1426          0.6      0.4316  1.0000
+gripper     500           random pymoo_tuned       10        -0.0859     0.0621 -0.9891          0.8      0.0098  0.0488

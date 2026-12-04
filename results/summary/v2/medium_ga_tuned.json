@@ -1,0 +1,8 @@
+{
+  "pop": 20,
+  "eta_c": 5.0,
+  "eta_m": 20.0,
+  "pm_mult": 1.0,
+  "tuning_sims": 24000,
+  "tuning_hv_mean": 0.8685816715641739
+}

@@ -1,0 +1,6 @@
+regime,q,seed,attempt,sims_reached,budget,error_type,underlying_cause,outcome
+medium_mj,1,9,1,250.0,500,acquisition_failed (wraps CUDA OOM),"GPU out-of-memory with 16+ concurrent jobs (infrastructure limit, not a BO numerical failure)",rerun 2026-11-25 completed (500 sims)
+easy_mj,5,4,1,0.0,500,CUDA out of memory (at start),"GPU out-of-memory with 16+ concurrent jobs (infrastructure limit, not a BO numerical failure)",rerun 2026-11-25 completed (500 sims)
+easy_mj,1,6,1,400.0,500,acquisition_failed (wraps CUDA OOM),"GPU out-of-memory with 16+ concurrent jobs (infrastructure limit, not a BO numerical failure)",rerun 2026-11-25 completed (500 sims)
+medium_mj,1,8,1,400.0,500,acquisition_failed (wraps CUDA OOM),"GPU out-of-memory with 16+ concurrent jobs (infrastructure limit, not a BO numerical failure)",rerun 2026-11-25 completed (500 sims)
+medium_mj,5,3,1,,500,"run lost, no log/checkpoint (old pool; cause attributed to the same OOM by timing, not logged)","GPU out-of-memory with 16+ concurrent jobs (infrastructure limit, not a BO numerical failure)",rerun 2026-11-25 completed (500 sims)

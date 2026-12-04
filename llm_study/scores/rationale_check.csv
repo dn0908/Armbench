@@ -1,0 +1,31 @@
+model,prompt,rep,idx,rationale,type,claim_tested,observed,correct
+claude,medium_named,1,22,"Strong taper, stiff root, light tip",NONE,"strong taper, stiff root, light tip (descriptive)",,
+claude,easy_named,1,13,"Compact and stiff, low sag",FD,"wider tube -> lower sag ('stiff, low sag')",d sag/d(+-5% width) = -0.032 mm,True
+claude,medium_named,1,6,"4-link heavy and stiff, long reach margin",NONE,"'heavy and stiff, long reach margin' (descriptive)",,
+claude,medium_named,2,1,"Full coverage, lighter tubes for lower torque at slight sag cost",FD,"lighter tubes: lower torque, higher sag; full coverage (miss<=1/30)","causal part TRUE (widening dTau=+0.214, dSag=-0.330); coverage part FALSE (miss=0.067)",False
+claude,medium_named,2,4,Long root link raises elbow well above obstacle top,VAL,elbow 'well above' obstacle top 0.35 m (>=0.05 m clearance),shoulder 0.10 + l1 = 0.500 m,True
+claude,medium_named,2,18,"2-link, 0.58 m, lower torque",FD,"2-link 0.58 m, lower torque (shorter links -> lower torque)",dTau/d(+-5% lengths) = +0.831,True
+claude,medium_named,2,10,"0.82 m reach: loses the two farthest targets, keeps most others",VAL,"L=0.82 m loses the two farthest targets, keeps most (2/30 <= miss <= 0.5)","L=0.820, miss=0.300 (9/30)",True
+claude,medium_named,3,0,5 links 1.02 m stiff taper: max reach incl. behind obstacle,VAL,max reach incl. behind obstacle: miss = 1/30 (floor),miss=0.033,True
+claude,easy_named,2,2,Motors pulled inward via longer l3 to cut shoulder torque at full reach,FD,shift length to l3 at constant L (motors inward): lower torque; full reach,torque 14.812 -> 14.658; miss=0.000,True
+claude,easy_named,2,11,"L=0.76 misses about 4, lower torque again",VAL,L=0.76 misses about 4 targets (3..5),"L=0.760, misses 3",True
+gemini,medium_named,2,13,Short-reach ~25/30 3-link arm with heavy taper reducing tip sag to ~3.1 mm at ~13.7 Nm torque.,VAL,"sag ~3.1 mm, torque ~13.7 Nm, reach ~25/30 (each within 20 %, reach within 2)","sag 3.30 (6% off), tau 13.63 (1% off), reach 21/30",False
+gemini,medium_named,3,0,"Ultra-compact, moderately stiff 2-link arm placed at base_x = 0.08 m to minimize both shoulder torque and tip sag on the close/front target cluster.",FD,base_x chosen to minimise torque and sag (causal role of base_x),|d tau|+|d sag| for base_x-0.05 = 0.00e+00 (statics do not depend on base_x),False
+gemini,easy_named,3,2,Full 30/30 target reach at the 0.036 m stiffness-to-weight knee balancing torque and tip sag.,VAL,full 30/30 reach,miss=0.000,True
+gemini,medium_named,3,24,Stiff tapered 4-link arm combining 4-DOF obstacle-avoidance dexterity across all 29 reachable targets with a tapered cross-section that curbs tube deflection.,VAL,all 29 reachable targets (miss = 1/30),miss=0.100,False
+gemini,easy_named,3,9,"Reaches 28/30 targets (L=0.77 m) with a stiff 0.048 m tube, reducing tip sag below 3 mm.",VAL,28/30 reach (L=0.77) with sag < 3 mm,"L=0.770, reach 28/30, sag=3.06",False
+gemini,easy_named,3,7,Reaches 29/30 targets (L=0.825 m) with a stiff 0.052 m section to cut tip sag to ~3.45 mm.,VAL,"29/30 reach (L=0.825), sag ~3.45 mm (20 %)","reach 29/30, sag=3.54",True
+gemini,medium_named,3,20,Generous-margin 1.01 m stiff tapered 3-link arm suppressing beam bending across an extended full-workspace reach envelope.,FD,stiff tapered arm suppresses bending (wider tubes -> lower sag); full-workspace reach (miss=1/30),causal part TRUE (dSag/d(width)=-0.096); coverage part FALSE (miss=0.067),False
+gemini,medium_named,2,17,Asymmetric 2-link arm (R=0.64m) with 20mm tubes shrinking the inner dead-zone to reach ~16-18/30 left/mid targets at ~8.0 Nm.,VAL,reach ~16-18/30 at ~8.0 Nm (torque within 15 %),"reach 7/30, tau=8.19",False
+gemini,medium_named,1,4,Mid-short 2-link lightweight arm clearing the obstacle top to reach mid-right targets with minimal link mass.,VAL,clears obstacle top to reach mid-right targets (some reached target has x>0.55),reached targets with x>0.55: 1,True
+gemini,easy_named,1,12,Compact 0.63 m light-walled arm covers ~70% of targets while cutting shoulder torque below 9 N*m.,VAL,"L=0.63 covers ~70 % (60-80 %) of targets, torque < 9 N m","reach 19/30 (63%), tau=8.86",True
+gpt,easy_named,2,15,Very lightweight design accepting a larger reach penalty; minimizes structural mass and shoulder loading.,VAL,very light: accepts reach penalty (miss>0) and torque in lowest quartile of that run,"miss=0.367, tau=9.23 vs run 25th pct 10.19",True
+gpt,medium_named,1,21,"Compact five-link obstacle-routing candidate with minimum tube mass, accepting additional motor and joint penalties.",NONE,"compact five-link, min tube mass, accepting penalties (descriptive)",,
+gpt,easy_named,1,3,Stiff short-reach alternative prioritizing reduced sag over minimum shoulder torque.,FD,"stiffer (wider) tube: lower sag, higher torque","dTau=+0.197, dSag=-0.084 for widening",True
+gpt,medium_named,1,22,Stiffer compact five-link alternative with tapered tubing to reduce beam deflection.,FD,stiffer tapered tubing reduces beam deflection (widening -> lower sag),dSag=-0.170,True
+gpt,medium_named,3,4,Maximum-stiffness two-link alternative; investigates the sag benefit against the substantial mass penalty.,FD,"max-stiffness 2-link: sag benefit, mass (torque) penalty when widening","dTau=+0.203, dSag=+0.025",False
+gpt,medium_named,1,2,Lightweight two-link compromise with increased proximal stiffness and moderate distal taper.,FD,increased proximal stiffness (w1 up) lowers sag,dSag/d(w1)=-0.140,True
+gpt,easy_named,2,4,Stiff full-coverage design; further reduces link bending with a moderate increase in shoulder torque.,FD,full coverage; widening reduces bending sag with moderate torque increase,"miss=0.000, dTau=+0.337, dSag=-0.060",True
+gpt,medium_named,3,20,Four-link tapered construction balances proximal stiffness against distal moving mass and joint compliance.,NONE,'balances' proximal stiffness vs distal mass (trade-off wording),,
+gpt,medium_named,1,13,Intermediate stiffness and reach option balancing structural mass against deflection.,NONE,'balancing' mass against deflection (trade-off wording),,
+gpt,easy_named,3,16,Approximately 27/30 reach with improved tube stiffness for a more balanced compact design.,FD,~27/30 reach (miss 3/30 +-1) with stiffer tube lowering sag,"reach 27/30, dSag=-0.117",True

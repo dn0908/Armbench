@@ -1,0 +1,5 @@
+problem,n,invalid_share,reason:torque_limit,reason:actuator_limit
+easy_mj,300,0.0,0.0,0.0
+medium_mj,300,0.006666666666666667,2.0,0.0
+spatial_mj,300,0.18,0.0,54.0
+gripper_mj,300,0.0,0.0,0.0
