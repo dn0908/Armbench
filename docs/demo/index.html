@@ -141,6 +141,11 @@ footer{max-width:1040px;margin:0 auto;padding:16px 16px 40px;color:var(--mute);f
   <canvas id="l-cv"></canvas>
   <p class="cap">Dots = individual runs (hypervolume of the 20 designs, higher is better). Grey band = random designs (mean ± 95% CI over 10 draws). "with physics" = the prompt names the robot-arm problem; "without" = variables are anonymised.</p>
   <p class="take" id="l-take"></p>
+  <h3 style="font-size:17px;margin:22px 0 6px">The agents' designs in objective space <span class="tag">exploratory</span></h3>
+  <p class="sub" style="margin-top:0">Each dot is one design an AI agent proposed (physics named in the prompt, scored in MuJoCo). The grey step line is the tuned GA's front after 200 simulations (seed 0), for reference.</p>
+  <div class="ctl" id="ag-tabs"></div>
+  <canvas id="ag-cv"></canvas>
+  <p class="cap" id="ag-cap"></p>
 </section>
 
 <section id="view3d">
@@ -164,6 +169,7 @@ footer{max-width:1040px;margin:0 auto;padding:16px 16px 40px;color:var(--mute);f
 </main>
 <footer>Data: results_mj/ (10 test seeds 0–9, 200 simulations, HV reference point 1.1) and the AI-agent study, summarised in FINAL_NUMBERS.md. No new experiments were run for this page; arm motions are deterministic replays of saved designs in MuJoCo. The AI-agent part is exploratory (n = 3 per cell).</footer>
 <script src="data.js"></script>
+<script src="agents_data.js"></script>
 <script src="demo.js"></script>
 </body>
 </html>

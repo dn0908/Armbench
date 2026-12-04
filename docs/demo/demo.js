@@ -293,5 +293,42 @@ renderAI();
   if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: "300px" }); io.observe(host); } else start();
 })();
 
-window.addEventListener("resize", function () { renderWatch(); drawFront(); drawArm(); renderCost(); renderAI(); });
+/* =============== 5b. AI agents' designs in objective space (exploratory; saved designs, re-scored with the unmodified evaluator) =============== */
+var AG = { key: "claude" };
+(function () {
+  if (typeof AGENTS === "undefined") return;
+  var tabs = $("ag-tabs"), order = ["claude", "gpt", "gemini", "gemini40"], names = { claude: "Claude", gpt: "GPT", gemini: "Gemini", gemini40: "Gemini, 40 designs" };
+  var allT = [], allS = [], allM = []; order.forEach(function (k) { AGENTS.sets[k].designs.forEach(function (d) { allT.push(d.torque); allS.push(d.sag); allM.push(d.miss); }); });
+  AGENTS.ga.front.forEach(function (f) { allT.push(f[1]); allS.push(f[2]); });
+  var yMax = Math.ceil(Math.max.apply(null, allT) / 5) * 5, sLo = Math.log10(Math.min.apply(null, allS)), sHi = Math.log10(Math.max.apply(null, allS)), xMax = Math.min(1, Math.ceil(Math.max.apply(null, allM) * 10) / 10);
+  order.forEach(function (k) { var b = document.createElement("button"); b.className = "chip"; b.id = "ag-t-" + k; b.textContent = names[k]; b.onclick = function () { AG.key = k; draw(); }; tabs.appendChild(b); });
+  function envelope() { var f = AGENTS.ga.front.map(function (p) { return [p[0], p[1]]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }), out = [], best = Infinity; f.forEach(function (p) { if (p[1] < best) { out.push(p); best = p[1]; } }); return out; }
+  var ENV = envelope();
+  function draw() {
+    var set = AGENTS.sets[AG.key], s = fit($("ag-cv"), 0.62, 280), g = s.g, L = 46, Rr = 14, T = 14, B = 40, pw = s.w - L - Rr, ph = s.h - T - B;
+    order.forEach(function (k) { $("ag-t-" + k).setAttribute("aria-pressed", k === AG.key); });
+    function X(v) { return L + v / xMax * pw; } function Y(v) { return T + ph - v / yMax * ph; }
+    g.strokeStyle = COL.line; g.fillStyle = COL.mute; g.lineWidth = 1; g.textAlign = "right"; g.textBaseline = "middle";
+    for (var v = 0; v <= yMax; v += 5) { g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(L + pw, Y(v)); g.stroke(); g.fillText(v, L - 6, Y(v)); }
+    g.textAlign = "center"; g.textBaseline = "top"; for (v = 0; v <= xMax + 1e-9; v += 0.2) { g.beginPath(); g.moveTo(X(v), T); g.lineTo(X(v), T + ph); g.stroke(); g.fillText(v.toFixed(1), X(v), T + ph + 5); }
+    g.fillStyle = COL.mute; g.fillText("reach miss (fraction of 30 targets not reached; lower is better)", L + pw / 2, T + ph + 22);
+    g.save(); g.translate(12, T + ph / 2); g.rotate(-Math.PI / 2); g.textAlign = "center"; g.textBaseline = "top"; g.fillText("peak torque (N·m)", 0, -6); g.restore();
+    // tuned GA, seed 0, 200 simulations: 2-D envelope of its front as a step line (grey)
+    g.strokeStyle = COL.ga; g.lineWidth = 2; g.globalAlpha = .9; g.beginPath(); ENV.forEach(function (p, i) { if (i === 0) g.moveTo(X(p[0]), Y(p[1])); else { g.lineTo(X(p[0]), Y(ENV[i - 1][1])); g.lineTo(X(p[0]), Y(p[1])); } }); g.lineTo(X(xMax), Y(ENV[ENV.length - 1][1])); g.stroke(); g.globalAlpha = 1;
+    g.fillStyle = COL.ga; g.textAlign = "right"; g.textBaseline = "bottom"; g.fillText("tuned GA, 200 simulations (seed 0)", X(xMax) - 4, Y(ENV[ENV.length - 1][1]) - 4);
+    // agent designs: colour = sag (log), ring = non-dominated in the 3 objectives, red cross = invalid (none here)
+    set.designs.forEach(function (d) {
+      var t = (Math.log10(d.sag) - sLo) / (sHi - sLo), x = X(d.miss), y = Y(d.torque); g.beginPath(); g.arc(x, y, d.nd ? 6 : 4.5, 0, 7); g.fillStyle = sagColor(t); g.globalAlpha = d.nd ? 1 : .6; g.fill(); g.globalAlpha = 1;
+      g.strokeStyle = d.nd ? COL.botorch : "rgba(0,0,0,.25)"; g.lineWidth = d.nd ? 2 : .8; g.stroke();
+      if (AG.key === "gemini40" && d.round === 2) { g.strokeStyle = COL.ink; g.lineWidth = 1; g.beginPath(); g.moveTo(x - 3, y); g.lineTo(x + 3, y); g.moveTo(x, y - 3); g.lineTo(x, y + 3); g.stroke(); }
+    });
+    g.fillStyle = COL.mute; g.textAlign = "left"; g.textBaseline = "top"; g.fillText("sag:", L + 6, T + 4); for (var i = 0; i < 40; i++) { g.fillStyle = sagColor(i / 39); g.fillRect(L + 34 + i * 2, T + 3, 2, 10); }
+    g.fillStyle = COL.mute; g.fillText("low → high (log)    ring = non-dominated" + (AG.key === "gemini40" ? "    + = round 2" : ""), L + 120, T + 4);
+    var nnd = set.designs.filter(function (d) { return d.nd; }).length;
+    $("ag-cap").innerHTML = "<b>" + names[AG.key] + "</b>: " + set.n + " designs (" + (AG.key === "gemini40" ? "rounds 1 and 2 of run 1" : "run " + set.run + " of 3, the median-hypervolume run") + "), " + nnd + " non-dominated. <b>Hypervolume " + set.hv.toFixed(3) + "</b> vs the tuned GA's " + AGENTS.ga.hv.toFixed(3) + " after 200 simulations (" + AGENTS.ga.hv_20.toFixed(3) + " after its first 20). The agent sets use 20 or 40 simulations, the GA 200, so this is not a matched-budget comparison. Exploratory: 3 runs per condition, settings not controlled.";
+  }
+  AG.draw = draw; draw();
+})();
+
+window.addEventListener("resize", function () { renderWatch(); drawFront(); drawArm(); renderCost(); renderAI(); if (AG.draw) AG.draw(); });
 })();

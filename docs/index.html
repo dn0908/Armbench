@@ -152,6 +152,8 @@ a.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
   <h2>6 · Can AI agents design arms? <span class="small" style="font-family:Inter">exploratory</span></h2>
   <p>Round-1 designs from three off-the-shelf AI agents for the easy task, 20 designs each, scored in MuJoCo. "Physics given" names the robot-arm problem; "removed" anonymises the variables. 3 runs per condition; settings not controlled, so not exactly replicable.</p>
   <div class="fig" id="ai-fig" style="height:300px"></div>
+  <img src="assets/agents.jpg" alt="Three arms rendered side by side: the design closest to the ideal point from the median run of Claude, GPT and Gemini, with targets reached, peak torque and sag under each" loading="lazy" width="1800" height="840" style="margin-top:14px">
+  <p class="small">The design each AI agent proposed that is closest to the ideal point, from its median-hypervolume run of three (easy task, physics named), drawn with the same render model as the other figures. Exploratory: 3 runs per condition, settings not controlled.</p>
   <div class="take">With the physics named, Gemini (0.92) and Claude (0.85) start well above random designs (0.66). Without it, all fall to random level. Only one agent improved from feedback: useful as a first guess, not as the optimiser.</div>
 </section>
 

@@ -3,13 +3,13 @@
 "use strict";
 var D = window.VIEW3D, T = window.THREE;
 function $(id) { return document.getElementById(id); }
-var TASKS = ["easy", "medium", "spatial"], NAMES = { easy: "easy", medium: "medium (obstacle)", spatial: "spatial (3-D)" };
+var TASKS = ["easy", "medium", "spatial", "agents"], NAMES = { easy: "easy", medium: "medium (obstacle)", spatial: "spatial (3-D)", agents: "AI agents (exploratory)" };
 var CAM = { easy: { pos: [0.95, -1.35, 0.85], tgt: [0.36, 0, 0.45] }, medium: { pos: [1.0, -1.45, 0.85], tgt: [0.38, 0, 0.45] }, spatial: { pos: [1.7, -1.5, 1.15], tgt: [0.5, 0, 0.3] } };
 var host = $("v3-host"), canvasWrap = $("v3-wrap");
 var renderer, scene, camera, controls, sun, fill, rim, MATS = {}, state = { task: "easy", di: 0, f: 0, playing: false, last: 0, speed: 1, group: null, dirty: true, visible: true, tpos: [], dyn: [], mot: [], pay: null, tmesh: [] };
 /* camera = render_hero.py's MuJoCo free camera (hero: lookat 0.5 0 0.42, distance 1.75, azimuth 62, elevation -14; fovy 45); medium/spatial use the same angles, pulled back */
 var HERO = (D.camera || { lookat: [0.5, 0, 0.42], distance: 1.75, azimuth: 62, elevation: -14 });
-var CAM = { easy: { look: HERO.lookat, dist: HERO.distance }, medium: { look: [0.55, 0, 0.42], dist: 2.1 }, spatial: { look: [0.5, 0, 0.35], dist: 2.4 } };
+var CAM = { easy: { look: HERO.lookat, dist: HERO.distance }, agents: { look: HERO.lookat, dist: HERO.distance }, medium: { look: [0.55, 0, 0.42], dist: 2.1 }, spatial: { look: [0.5, 0, 0.35], dist: 2.4 } };
 function brushedTexture() {
   var c = document.createElement("canvas"); c.width = 512; c.height = 512; var g = c.getContext("2d"), img = g.createImageData(512, 512), seed = 3, i, x, y;
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647 - 0.5; }
@@ -120,7 +120,7 @@ function apply(f) {
   // current target: the transition we are in (frame -> segment index -> target)
   var seg = Math.min(d.order.length, Math.floor((Math.max(0, f - 1e-6)) / D.frames_per_transition)), cur = seg < d.order.length ? d.order[seg] : null, visited = 0;
   d.targets.forEach(function (t, ti) { var done = t.reached && t.frame != null && f >= t.frame - 1e-6; if (done) visited++; var s = (ti === cur ? 1.9 : done ? 1.35 : 1); state.tmesh[ti].scale.set(s, s, s); });
-  $("v3-name").textContent = d.label; $("v3-src").textContent = "Design: " + d.source + ".";
+  $("v3-name").textContent = d.label + (d.tag ? " — " + d.tag : ""); $("v3-src").textContent = "Design: " + (d.tag ? d.tag + ". " : "") + d.source + "." + (d.tag ? " Exploratory: 3 runs per condition, settings not controlled." : "");
   $("v3-reached").textContent = d.n_reached + "/" + d.n_targets;
   $("v3-torque").textContent = d.F[1].toFixed(1) + " N·m";
   $("v3-sag").textContent = d.F[2].toFixed(1) + " mm";
