@@ -118,24 +118,9 @@
   ],
   "agents": [
    {
-    "key": "agent_gemini40",
-    "name": "Gemini, 40-design set",
-    "source": "AI agent (exploratory study; Gemini run 1, easy task, physics named)",
-    "file": "rec/agent_gemini40.viser",
-    "reached": 25,
-    "n_targets": 30,
-    "torque": 11.9,
-    "sag": 3.4,
-    "miss": 0.167,
-    "frames": 391,
-    "seconds": 26.1,
-    "bytes": 57890,
-    "tag": "proposed by Gemini, round 2; scored in MuJoCo"
-   },
-   {
     "key": "agent_claude",
-    "name": "Claude, median run",
-    "source": "AI agent (exploratory study; Claude run 3, easy task, physics named)",
+    "name": "Claude Opus, median run",
+    "source": "AI agent (exploratory study; Claude Opus as shown in the app's log, Claude run 3, easy task, physics named)",
     "file": "rec/agent_claude.viser",
     "reached": 22,
     "n_targets": 30,
@@ -145,7 +130,37 @@
     "frames": 346,
     "seconds": 23.1,
     "bytes": 54144,
-    "tag": "proposed by Claude, round 1; scored in MuJoCo"
+    "tag": "proposed by Claude Opus, round 1; scored in MuJoCo"
+   },
+   {
+    "key": "agent_gpt",
+    "name": "GPT-6 Astra, median run",
+    "source": "AI agent (exploratory study; GPT-6 Astra as shown in the app's log, GPT run 3, easy task, physics named)",
+    "file": "rec/agent_gpt.viser",
+    "reached": 24,
+    "n_targets": 30,
+    "torque": 12.3,
+    "sag": 2.9,
+    "miss": 0.2,
+    "frames": 376,
+    "seconds": 25.1,
+    "bytes": 56035,
+    "tag": "proposed by GPT-6 Astra, round 1; scored in MuJoCo"
+   },
+   {
+    "key": "agent_gemini40",
+    "name": "Gemini Hydrogen, 40-design set",
+    "source": "AI agent (exploratory study; Gemini Hydrogen as shown in the app's log, Gemini run 1, easy task, physics named)",
+    "file": "rec/agent_gemini40.viser",
+    "reached": 25,
+    "n_targets": 30,
+    "torque": 11.9,
+    "sag": 3.4,
+    "miss": 0.167,
+    "frames": 391,
+    "seconds": 26.1,
+    "bytes": 57890,
+    "tag": "proposed by Gemini Hydrogen, round 2; scored in MuJoCo"
    }
   ]
  }
