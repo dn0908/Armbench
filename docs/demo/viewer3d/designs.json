@@ -3,6 +3,7 @@
  "viser": "1.1.1",
  "fps": 15.0,
  "frames_per_transition": 15,
+ "render_model": "scripts/render_hero.py render_xml (+ spatial extension in tools/replay_common.py)",
  "designs": {
   "easy": [
    {
@@ -17,7 +18,7 @@
     "miss": 0.0,
     "frames": 466,
     "seconds": 31.1,
-    "bytes": 90633
+    "bytes": 62053
    },
    {
     "key": "easy_compromise",
@@ -31,7 +32,7 @@
     "miss": 0.267,
     "frames": 346,
     "seconds": 23.1,
-    "bytes": 80735
+    "bytes": 54388
    },
    {
     "key": "easy_torque",
@@ -45,7 +46,7 @@
     "miss": 0.867,
     "frames": 76,
     "seconds": 5.1,
-    "bytes": 57509
+    "bytes": 36340
    }
   ],
   "medium": [
@@ -61,7 +62,7 @@
     "miss": 0.033,
     "frames": 451,
     "seconds": 30.1,
-    "bytes": 108859
+    "bytes": 82134
    },
    {
     "key": "medium_balanced",
@@ -75,7 +76,7 @@
     "miss": 0.3,
     "frames": 331,
     "seconds": 22.1,
-    "bytes": 86181
+    "bytes": 61968
    }
   ],
   "spatial": [
@@ -91,7 +92,7 @@
     "miss": 0.333,
     "frames": 316,
     "seconds": 21.1,
-    "bytes": 104632
+    "bytes": 79784
    },
    {
     "key": "spatial_ga",
@@ -105,7 +106,7 @@
     "miss": 0.433,
     "frames": 271,
     "seconds": 18.1,
-    "bytes": 87829
+    "bytes": 64560
    }
   ]
  }
