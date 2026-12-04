@@ -27,3 +27,5 @@ results/cache/
 !demo/**/*.mp4
 !demo/**/*.webm
 site_docs.zip
+# the website ships its small demo video
+!docs/**/*.mp4
