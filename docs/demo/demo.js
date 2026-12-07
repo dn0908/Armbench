@@ -18,9 +18,9 @@ function fmt(v, d) { return v == null ? "never" : (+v).toFixed(d == null ? 3 : d
 
 /* =============== 1. Watch the search =============== */
 var TASK_TAKE = {
-  easy_mj: "Easy task: BoTorch beats the tuned GA at every budget (10 of 10 seeds, Holm p = 0.01) and reaches the GA's 200-simulation quality after about 63 simulations.",
+  easy_mj: "Easy task: BoTorch outperforms the tuned GA at every budget (10 of 10 seeds, Holm p = 0.01) and reaches the GA's 200-simulation quality after about 63 simulations.",
   medium_mj: "Medium task: the model-based methods are slightly ahead early (about 0.03 lower HV gap at 50–100 simulations) but the gap to the tuned GA is not statistically significant, and it closes by 200 simulations.",
-  spatial: "Spatial task: BoTorch is worse than the tuned GA from 200 simulations on (gap 0.230 vs 0.170, Holm p = 0.01) on a task where about 7% of random designs are invalid. Modelling feasibility separately reverses this (0.123, better in 8 of 10 seeds)."
+  spatial: "Spatial task: BoTorch is worse than the tuned GA from 200 simulations on (gap 0.230 vs 0.170, Holm p = 0.01) on a task where about 7% of random designs are invalid. Modeling feasibility separately reverses this (0.123, better in 8 of 10 seeds)."
 };
 var W = { task: "easy_mj", a: "botorch", b: "ga", k: 1, playing: false, last: 0, acc: 0 };
 var wc = { a: $("w-ca"), b: $("w-cb"), h: $("w-ch") };
@@ -64,8 +64,8 @@ function drawScatter(cv, key) {
   }
   var fr = frontAt(m, k); g.strokeStyle = COL[key]; g.lineWidth = 2.2; g.beginPath();
   fr.forEach(function (p, j) { if (j === 0) g.moveTo(X(p[0]), Y(p[1])); else { g.lineTo(X(p[0]), Y(fr[j - 1][1])); g.lineTo(X(p[0]), Y(p[1])); } }); if (fr.length) g.lineTo(X(1), Y(fr[fr.length - 1][1])); g.stroke();
-  g.fillStyle = COL.mute; g.textAlign = "left"; g.fillText("sag:", L + 4, T + 4); for (i = 0; i < 40; i++) { g.fillStyle = sagColor(i / 39); g.fillRect(L + 32 + i * 2, T + 3, 2, 10); }
-  g.fillStyle = COL.mute; g.fillText("low → high (log)", L + 116, T + 4);
+  g.fillStyle = COL.mute; g.textAlign = "left"; g.fillText("deflection:", L + 4, T + 4); for (i = 0; i < 40; i++) { g.fillStyle = sagColor(i / 39); g.fillRect(L + 66 + i * 2, T + 3, 2, 10); }
+  g.fillStyle = COL.mute; g.fillText("low → high (log)", L + 152, T + 4);
   return { nInv: nInv, best: fr, gap: m.gap0[k - 1], mean: m.mean[k - 1] };
 }
 function drawGapChart() {
@@ -128,7 +128,7 @@ function selectArm(i, play) {
   $("a-title").textContent = d.label + " · found at simulation " + d.sim;
   $("s-miss").textContent = (d.reached.length - d.n_reached) + " of " + d.reached.length; $("s-tq").textContent = d.F[1].toFixed(1); $("s-sag").textContent = d.F[2].toFixed(1); $("s-now").textContent = "0.0";
   $("a-take").textContent = d.n_reached + " of " + d.reached.length + " targets reached with " + d.lengths.length + " links, link lengths " + d.lengths.map(function (v) { return (v * 100).toFixed(0); }).join(" / ") + " cm. " +
-    (d.F[0] > 0.5 ? "A light, low-torque arm that cannot reach most targets (red)." : d.F[0] === 0 ? "Reaches every target, at the price of the highest torque." : "A trade-off between reach, torque and sag.");
+    (d.F[0] > 0.5 ? "A light, low-torque arm that cannot reach most targets (red)." : d.F[0] === 0 ? "Reaches every target, at the price of the highest torque." : "A trade-off between reach, torque and tip deflection.");
   A.t = 0; A.hits = {}; drawFront(); drawArm(); if (play) aStart();
 }
 function drawFront() {
@@ -192,7 +192,7 @@ loadArm("easy_mj"); A.playing = false; A.t = 99; drawArm(); $("a-play").textCont
 /* =============== 3. Is it worth it? =============== */
 var C = { task: "easy_mj", lc: Math.log10(1) };
 var CMETH = [["BoTorch q=1", "botorch", COL.botorch], ["BoTorch q=5", "botorch5", "#4f8fd8"], ["GP-BO", "gpbo", "#2b83ba"], ["SA-NSGA-II", "sansga", COL.sansga], ["tuned GA", "ga", COL.ga]];
-var CSTAR_NOTE = { easy_mj: "BoTorch q=1 pays off above about 1.1 s per simulation.", medium_mj: "BoTorch q=1 pays off only above about 110 s per simulation (95% CI 45 s to never).", spatial: "BoTorch never reaches the GA's quality on this task (invalid designs); only SA-NSGA-II gets there, above about 2 s per simulation (wide CI)." };
+var CSTAR_NOTE = { easy_mj: "BoTorch q=1 breaks even above about 1.1 s per simulation.", medium_mj: "BoTorch q=1 breaks even only above about 110 s per simulation (95% CI 45 s to never).", spatial: "BoTorch never reaches the GA's quality on this task (invalid designs); only SA-NSGA-II gets there, above about 2 s per simulation (wide CI)." };
 function cRows(task) {
   var rows = D.crossover.filter(function (r) { return r.task === task && r.target === "200"; }), out = [];
   CMETH.forEach(function (m) {
@@ -235,10 +235,10 @@ var QS = [
 ];
 var ANS = {};
 function recommend(a) {
-  if (a.noisy === "yes") return { w: 1, h: "Use SA-NSGA-II or a tuned GA, and re-score the final designs with more noise samples.", y: "On our noisy gripper task, with noise-free re-scoring, no BoTorch comparison beat the tuned GA at any budget, and only SA-NSGA-II was better (at 50 simulations). Noise rewards lucky evaluations, so the model-based advantage seen in the noisy score was partly winner's curse." };
-  if (a.struct === "yes" && a.vars === "many") return { w: 1, h: "Use SA-NSGA-II or a tuned GA. If you want BO, model feasibility separately.", y: "On our 22-variable spatial task about 7% of designs are invalid. Plain BoTorch ends worse than the tuned GA (gap 0.230 vs 0.170, Holm p = 0.01); BoTorch plus a feasibility model beat the GA in 8 of 10 seeds (0.123, p = 0.027)." };
-  if (a.struct === "yes") return { h: a.slow === "slow" ? "BoTorch q=1 can pay off, but verify first." : "Use SA-NSGA-II.", y: a.slow === "slow" ? "On our medium task (variable links, obstacle) BoTorch only breaks even above about 110 s per simulation (CI 45 s to never), and its HV gap (0.118 vs 0.124) is not significantly better than the GA." : "On our medium task the model-based methods were 0.03 ahead at 50–100 simulations, not significant, and BoTorch costs about 2000 s of overhead per 200 simulations. SA-NSGA-II gets the same quality at almost no overhead." };
-  if (a.vars === "few") { if (a.slow === "fast") return { h: "Use SA-NSGA-II, unless the simulation count (not time) is your limit; then BoTorch q=1.", y: "On our easy task BoTorch wins in 10 of 10 seeds at every budget, but its overhead (about 146 s per 200 simulations) only pays off above about 1.1 s per simulation. SA-NSGA-II also beats the GA in 10 of 10 seeds and breaks even at about 18 ms per simulation." }; return { h: "Use BoTorch q=1.", y: "Few variables, fixed structure and costly simulations is where it pays: it matches the GA's 200-simulation quality after about 63 simulations, and wins at every budget (10 of 10 seeds, Holm p = 0.01)." }; }
+  if (a.noisy === "yes") return { w: 1, h: "Use SA-NSGA-II or a tuned GA, and re-score the final designs with more noise samples.", y: "On our noisy gripper task, with noise-free re-scoring, no BoTorch comparison outperformed the tuned GA at any budget, and only SA-NSGA-II was better (at 50 simulations). Noise rewards lucky evaluations, so the model-based advantage seen in the noisy score was partly winner's curse." };
+  if (a.struct === "yes" && a.vars === "many") return { w: 1, h: "Use SA-NSGA-II or a tuned GA. If you want BO, model feasibility separately.", y: "On our 22-variable spatial task about 7% of designs are invalid. Plain BoTorch ends worse than the tuned GA (gap 0.230 vs 0.170, Holm p = 0.01); BoTorch plus a feasibility model outperformed the GA in 8 of 10 seeds (0.123, p = 0.027)." };
+  if (a.struct === "yes") return { h: a.slow === "slow" ? "BoTorch q=1 can break even, but verify first." : "Use SA-NSGA-II.", y: a.slow === "slow" ? "On our medium task (variable links, obstacle) BoTorch only breaks even above about 110 s per simulation (CI 45 s to never), and its HV gap (0.118 vs 0.124) is not significantly better than the GA." : "On our medium task the model-based methods were 0.03 ahead at 50–100 simulations, not significant, and BoTorch costs about 2000 s of overhead per 200 simulations. SA-NSGA-II gets the same quality at almost no overhead." };
+  if (a.vars === "few") { if (a.slow === "fast") return { h: "Use SA-NSGA-II, unless the simulation count (not time) is your limit; then BoTorch q=1.", y: "On our easy task BoTorch outperforms the GA in 10 of 10 seeds at every budget, but its overhead (about 146 s per 200 simulations) only breaks even above about 1.1 s per simulation. SA-NSGA-II also outperforms the GA in 10 of 10 seeds and breaks even at about 18 ms per simulation." }; return { h: "Use BoTorch q=1.", y: "Few variables, fixed structure and costly simulations is where it is beneficial: it matches the GA's 200-simulation quality after about 63 simulations, and outperforms the GA at every budget (10 of 10 seeds, Holm p = 0.01)." }; }
   if (a.slow === "slow") return { h: "BoTorch q=1 is reasonable; compare against SA-NSGA-II.", y: "With about 10–15 variables and very costly simulations the saved simulations outweigh the overhead (medium-task break-even about 110 s), but the advantage over a tuned GA was not significant in our data." };
   return { h: "Use SA-NSGA-II or a tuned GA.", y: "With many variables and cheap simulations the overhead of a Gaussian-process model is not repaid; in our data the evolutionary baselines are as good or better." };
 }
@@ -259,13 +259,13 @@ renderPick();
 
 /* =============== 5. AI agents (exploratory) =============== */
 function renderAI() {
-  var s = fit($("l-cv"), 0.66, 260), g = s.g, L = 136, Rr = 14, T = 12, B = 34, pw = s.w - L - Rr, ph = s.h - T - B, lo = 0.55, hi = 1.0, runs = D.llm.runs, rnd = D.llm.random;
+  var s = fit($("l-cv"), 0.66, 260), g = s.g, L = s.w < 520 ? 156 : 168, Rr = 14, T = 12, B = 34, pw = s.w - L - Rr, ph = s.h - T - B, lo = 0.55, hi = 1.0, runs = D.llm.runs, rnd = D.llm.random;
   function X(v) { return L + (v - lo) / (hi - lo) * pw; }
   g.fillStyle = "rgba(120,120,120,.18)"; g.fillRect(X(rnd.mean - rnd.ci95), T, X(rnd.mean + rnd.ci95) - X(rnd.mean - rnd.ci95), ph); g.strokeStyle = COL.ga; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(rnd.mean), T); g.lineTo(X(rnd.mean), T + ph); g.stroke();
   g.fillStyle = COL.ga; g.textAlign = "right"; g.textBaseline = "top"; g.fillText("random", X(rnd.mean) - 4, T + 1); g.textAlign = "left";
   g.strokeStyle = COL.line; g.fillStyle = COL.mute; g.textAlign = "center"; [0.6, 0.7, 0.8, 0.9, 1.0].forEach(function (v) { g.beginPath(); g.moveTo(X(v), T); g.lineTo(X(v), T + ph); g.stroke(); g.fillText(v.toFixed(1), X(v), T + ph + 5); });
   g.fillText("hypervolume of 20 designs (higher = better)", L + pw / 2 - 20, T + ph + 19);
-  var agents = ["claude", "gpt", "gemini"], names = { claude: "Claude", gpt: "GPT", gemini: "Gemini" }, rows = [], rh = ph / 6;
+  var agents = ["claude", "gpt", "gemini"], names = { claude: "Opus 5.5", gpt: "Astra 6.2", gemini: "Hydrogen 4" }, rows = [], rh = ph / 6;
   agents.forEach(function (a) { ["named", "obfuscated"].forEach(function (p) { rows.push([a, p]); }); });
   rows.forEach(function (r, i) {
     var y = T + i * rh + rh / 2; g.fillStyle = COL.ink; g.textAlign = "right"; g.textBaseline = "middle"; g.fillText(names[r[0]] + (r[1] === "named" ? " (physics)" : " (no physics)"), L - 8, y - 7);
@@ -275,7 +275,7 @@ function renderAI() {
     g.fillStyle = COL.mute; g.textAlign = "right"; g.fillText("mean " + m.toFixed(2), L - 8, y + 9);
   });
 }
-$("l-take").textContent = "Exploratory (3 runs per cell, off-the-shelf AI agents): with the physics named in the prompt, Gemini (0.92) and Claude (0.85) start above random designs (0.66), GPT does not (0.68). Without physics all three are near the random or random-start level (0.67–0.72). The AI agents help most as a knowledgeable first guess, not as a replacement for the simulator.";
+$("l-take").textContent = "Exploratory (3 runs per cell, off-the-shelf AI agents): with the physics named in the prompt, Gemini Hydrogen 4 (0.92) and Claude Opus 5.5 (0.85) start above random designs (0.66), Astra 6.2 does not (0.68). Without physics all three are near the random or random-start level (0.67–0.72). The AI agents help most as a knowledgeable first guess, not as a replacement for the simulator.";
 renderAI();
 
 
@@ -293,41 +293,68 @@ renderAI();
   if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: "300px" }); io.observe(host); } else start();
 })();
 
-/* =============== 5b. AI agents' designs in objective space (exploratory; saved designs, re-scored with the unmodified evaluator) =============== */
-var AG = { key: "claude" };
+/* =============== 5b. Did feedback help? + designs before/after feedback (exploratory; MuJoCo, easy task; saved designs re-scored with the unmodified evaluator) =============== */
+var AG = { key: "claude", cond: "removed" };
 (function () {
-  if (typeof AGENTS === "undefined") return;
-  var tabs = $("ag-tabs"), order = ["claude", "gpt", "gemini", "gemini40"], names = { claude: "Claude", gpt: "GPT", gemini: "Gemini", gemini40: "Gemini, 40 designs" };
-  var allT = [], allS = [], allM = []; order.forEach(function (k) { AGENTS.sets[k].designs.forEach(function (d) { allT.push(d.torque); allS.push(d.sag); allM.push(d.miss); }); });
+  if (typeof FEEDBACK === "undefined" || typeof AGENTS === "undefined") return;
+  var order = ["claude", "gpt", "gemini"], names = { claude: "Opus 5.5", gpt: "Astra 6.2", gemini: "Hydrogen 4" }, full = { claude: "Claude Opus 5.5", gpt: "Astra 6.2", gemini: "Gemini Hydrogen 4" }, CN = { removed: "physics removed", named: "physics named" };
+  function build(id, items, key, cb) { var el = $(id); items.forEach(function (it) { var b = document.createElement("button"); b.className = "chip"; b.id = id + "-" + it[0]; b.textContent = it[1]; b.onclick = function () { cb(it[0]); }; el.appendChild(b); }); }
+  build("fb-cond", [["removed", "Physics removed"], ["named", "Physics named"]], "cond", function (k) { AG.cond = k; drawAll(); });
+  build("ag-tabs", order.map(function (k) { return [k, names[k]]; }), "key", function (k) { AG.key = k; drawAll(); });
+  var allT = [], allS = []; ["named", "removed"].forEach(function (c) { order.forEach(function (k) { FEEDBACK.conditions[c][k].designs.forEach(function (d) { allT.push(d.torque); allS.push(d.sag); }); }); });
   AGENTS.ga.front.forEach(function (f) { allT.push(f[1]); allS.push(f[2]); });
-  var yMax = Math.ceil(Math.max.apply(null, allT) / 5) * 5, sLo = Math.log10(Math.min.apply(null, allS)), sHi = Math.log10(Math.max.apply(null, allS)), xMax = Math.min(1, Math.ceil(Math.max.apply(null, allM) * 10) / 10);
-  order.forEach(function (k) { var b = document.createElement("button"); b.className = "chip"; b.id = "ag-t-" + k; b.textContent = names[k]; b.onclick = function () { AG.key = k; draw(); }; tabs.appendChild(b); });
+  var yMax = Math.ceil(Math.max.apply(null, allT) / 5) * 5, sLo = Math.log10(Math.min.apply(null, allS)), sHi = Math.log10(Math.max.apply(null, allS)), xMax = 1;
   function envelope() { var f = AGENTS.ga.front.map(function (p) { return [p[0], p[1]]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }), out = [], best = Infinity; f.forEach(function (p) { if (p[1] < best) { out.push(p); best = p[1]; } }); return out; }
   var ENV = envelope();
-  function draw() {
-    var set = AGENTS.sets[AG.key], s = fit($("ag-cv"), 0.62, 280), g = s.g, L = 46, Rr = 14, T = 14, B = 40, pw = s.w - L - Rr, ph = s.h - T - B;
-    order.forEach(function (k) { $("ag-t-" + k).setAttribute("aria-pressed", k === AG.key); });
-    function X(v) { return L + v / xMax * pw; } function Y(v) { return T + ph - v / yMax * ph; }
+  function sgn(v) { return (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(3); }
+
+  function drawSlope() {   // per agent: 3 runs, HV(round 1 + 20 random) -> HV(round 1 + round 2); blue if gain > 0, red if not
+    var C = FEEDBACK.conditions[AG.cond], s = fit($("fb-cv"), 0.42, 250), g = s.g, L = 52, Rr = 8, T = 22, B = 48, ph = s.h - T - B, pw = (s.w - L - Rr) / 3, lo = 0.6, hi = 1.0;
+    function Y(v) { return T + ph - (v - lo) / (hi - lo) * ph; }
+    g.strokeStyle = COL.line; g.fillStyle = COL.mute; g.lineWidth = 1; g.textAlign = "right"; g.textBaseline = "middle";
+    for (var v = lo; v <= hi + 1e-9; v += 0.1) { g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(s.w - Rr, Y(v)); g.stroke(); g.fillText(v.toFixed(1), L - 6, Y(v)); }
+    g.save(); g.translate(10, T + ph / 2); g.rotate(-Math.PI / 2); g.textAlign = "center"; g.textBaseline = "top"; g.fillText("hypervolume", 0, -6); g.restore();
+    order.forEach(function (k, j) {
+      var a = C[k], x0 = L + j * pw + pw * 0.28, x1 = L + j * pw + pw * 0.72;
+      g.fillStyle = COL.ink; g.textAlign = "center"; g.textBaseline = "bottom"; g.font = "600 13px system-ui, sans-serif"; g.fillText(names[k], L + j * pw + pw / 2, T - 6); g.font = "";
+      g.fillStyle = COL.mute; g.textBaseline = "top"; var nar = pw < 150; g.fillText(nar ? "+random" : "r1 + 20 random", x0, T + ph + 5); g.fillText(nar ? "+r2" : "r1 + r2", x1, T + ph + 5);
+      a.runs.forEach(function (r) { var c = r.gain > 0 ? COL.feas : COL.red; g.strokeStyle = c; g.fillStyle = c; g.lineWidth = 2; g.beginPath(); g.moveTo(x0, Y(r.hv_ctrl)); g.lineTo(x1, Y(r.hv_r12)); g.stroke();
+        [[x0, r.hv_ctrl], [x1, r.hv_r12]].forEach(function (p) { g.beginPath(); g.arc(p[0], Y(p[1]), 4, 0, 7); g.fill(); }); });
+      var c = a.gain_mean > 0 ? COL.feas : COL.red; g.fillStyle = c; g.textAlign = "center"; g.textBaseline = "top"; g.font = "600 13px system-ui, sans-serif"; g.fillText((nar ? "gain " : "mean gain ") + sgn(a.gain_mean), L + j * pw + pw / 2, T + ph + 26); g.font = "";
+    });
+    $("fb-cap").innerHTML = "Each line is one run (3 per agent, " + CN[AG.cond] + "): left = hypervolume of round 1 plus 20 random designs (mean of 30 draws), right = round 1 plus the agent's own round 2. <b>Gain = right − left.</b> Blue: gain above 0; red: not. Easy task, MuJoCo evaluator. Exploratory: 3 runs per condition, settings not controlled.";
+  }
+  function drawScatter() {
+    var C = FEEDBACK.conditions[AG.cond][AG.key], s = fit($("ag-cv"), 0.62, 280), g = s.g, L = 46, Rr = 14, T = 14, B = 40, pw = s.w - L - Rr, ph = s.h - T - B;
+    function X(v) { return L + v / xMax * pw; } function Y(v) { return T + ph - Math.min(v, yMax) / yMax * ph; }
     g.strokeStyle = COL.line; g.fillStyle = COL.mute; g.lineWidth = 1; g.textAlign = "right"; g.textBaseline = "middle";
     for (var v = 0; v <= yMax; v += 5) { g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(L + pw, Y(v)); g.stroke(); g.fillText(v, L - 6, Y(v)); }
     g.textAlign = "center"; g.textBaseline = "top"; for (v = 0; v <= xMax + 1e-9; v += 0.2) { g.beginPath(); g.moveTo(X(v), T); g.lineTo(X(v), T + ph); g.stroke(); g.fillText(v.toFixed(1), X(v), T + ph + 5); }
-    g.fillStyle = COL.mute; g.fillText("reach miss (fraction of 30 targets not reached; lower is better)", L + pw / 2, T + ph + 22);
+    g.fillStyle = COL.mute; g.fillText(pw < 400 ? "reach miss (lower is better)" : "reach miss (fraction of 30 targets not reached; lower is better)", L + pw / 2, T + ph + 22);
     g.save(); g.translate(12, T + ph / 2); g.rotate(-Math.PI / 2); g.textAlign = "center"; g.textBaseline = "top"; g.fillText("peak torque (N·m)", 0, -6); g.restore();
-    // tuned GA, seed 0, 200 simulations: 2-D envelope of its front as a step line (grey)
     g.strokeStyle = COL.ga; g.lineWidth = 2; g.globalAlpha = .9; g.beginPath(); ENV.forEach(function (p, i) { if (i === 0) g.moveTo(X(p[0]), Y(p[1])); else { g.lineTo(X(p[0]), Y(ENV[i - 1][1])); g.lineTo(X(p[0]), Y(p[1])); } }); g.lineTo(X(xMax), Y(ENV[ENV.length - 1][1])); g.stroke(); g.globalAlpha = 1;
-    g.fillStyle = COL.ga; g.textAlign = "right"; g.textBaseline = "bottom"; g.fillText("tuned GA, 200 simulations (seed 0)", X(xMax) - 4, Y(ENV[ENV.length - 1][1]) - 4);
-    // agent designs: colour = sag (log), ring = non-dominated in the 3 objectives, red cross = invalid (none here)
-    set.designs.forEach(function (d) {
-      var t = (Math.log10(d.sag) - sLo) / (sHi - sLo), x = X(d.miss), y = Y(d.torque); g.beginPath(); g.arc(x, y, d.nd ? 6 : 4.5, 0, 7); g.fillStyle = sagColor(t); g.globalAlpha = d.nd ? 1 : .6; g.fill(); g.globalAlpha = 1;
-      g.strokeStyle = d.nd ? COL.botorch : "rgba(0,0,0,.25)"; g.lineWidth = d.nd ? 2 : .8; g.stroke();
-      if (AG.key === "gemini40" && d.round === 2) { g.strokeStyle = COL.ink; g.lineWidth = 1; g.beginPath(); g.moveTo(x - 3, y); g.lineTo(x + 3, y); g.moveTo(x, y - 3); g.lineTo(x, y + 3); g.stroke(); }
+    g.fillStyle = COL.ga; g.textAlign = "right"; g.textBaseline = "bottom"; g.fillText("tuned GA, 200 sims", X(xMax) - 4, Y(ENV[ENV.length - 1][1]) - 4);
+    C.designs.forEach(function (d) {       // circle = round 1, triangle = round 2; fill = tip deflection (log); dark outline = non-dominated within round 1 + 2
+      var t = (Math.log10(d.sag) - sLo) / (sHi - sLo), x = X(d.miss), y = Y(d.torque), r = d.nd ? 6.5 : 5; g.beginPath();
+      if (d.round === 1) g.arc(x, y, r, 0, 7); else { g.moveTo(x, y - r - 1); g.lineTo(x + r + 1, y + r); g.lineTo(x - r - 1, y + r); g.closePath(); }
+      g.fillStyle = sagColor(t); g.globalAlpha = d.nd ? 1 : .6; g.fill(); g.globalAlpha = 1; g.strokeStyle = d.nd ? COL.botorch : "rgba(0,0,0,.3)"; g.lineWidth = d.nd ? 2 : .8; g.stroke();
     });
-    g.fillStyle = COL.mute; g.textAlign = "left"; g.textBaseline = "top"; g.fillText("sag:", L + 6, T + 4); for (var i = 0; i < 40; i++) { g.fillStyle = sagColor(i / 39); g.fillRect(L + 34 + i * 2, T + 3, 2, 10); }
-    g.fillStyle = COL.mute; g.fillText("low → high (log)    ring = non-dominated" + (AG.key === "gemini40" ? "    + = round 2" : ""), L + 120, T + 4);
-    var nnd = set.designs.filter(function (d) { return d.nd; }).length;
-    $("ag-cap").innerHTML = "<b>" + names[AG.key] + "</b>: " + set.n + " designs (" + (AG.key === "gemini40" ? "rounds 1 and 2 of run 1" : "run " + set.run + " of 3, the median-hypervolume run") + "), " + nnd + " non-dominated. <b>Hypervolume " + set.hv.toFixed(3) + "</b> vs the tuned GA's " + AGENTS.ga.hv.toFixed(3) + " after 200 simulations (" + AGENTS.ga.hv_20.toFixed(3) + " after its first 20). The agent sets use 20 or 40 simulations, the GA 200, so this is not a matched-budget comparison. Exploratory: 3 runs per condition, settings not controlled.";
+    g.fillStyle = COL.mute; g.textAlign = "left"; g.textBaseline = "top"; g.fillText("deflection:", L + 6, T + 4); for (var i = 0; i < 40; i++) { g.fillStyle = sagColor(i / 39); g.fillRect(L + 68 + i * 2, T + 3, 2, 10); }
+    g.fillStyle = COL.mute; if (pw < 400) { g.fillText("low → high (log)", L + 154, T + 4); g.fillText("● round 1   ▲ round 2   outline = non-dom.", L + 6, T + 20); } else g.fillText("low → high (log)    ● round 1   ▲ round 2   blue outline = non-dominated", L + 154, T + 4);
+    var n1 = C.designs.filter(function (d) { return d.round === 1; }), n2 = C.designs.filter(function (d) { return d.round === 2; }), nd2 = n2.filter(function (d) { return d.nd; }).length, nd1 = n1.filter(function (d) { return d.nd; }).length, r = C.runs.filter(function (q) { return q.rep === C.median_rep; })[0];
+    $("ag-cap").innerHTML = "<b>" + full[AG.key] + ", " + CN[AG.cond] + "</b>: run " + C.median_rep + " of 3 (median round-1 hypervolume). Non-dominated in the 40 designs: " + nd1 + " from round 1, " + nd2 + " from round 2. Hypervolume: round 1 <b>" + r.hv_r1.toFixed(3) + "</b>; round 1 + 20 random <b>" + r.hv_ctrl.toFixed(3) + "</b>; round 1 + round 2 <b>" + r.hv_r12.toFixed(3) + "</b>. The tuned GA reaches " + AGENTS.ga.hv.toFixed(3) + " after 200 simulations (" + AGENTS.ga.hv_20.toFixed(3) + " after its first 20): the agents used 20 or 40, so this is not a matched-budget comparison. Exploratory.";
   }
-  AG.draw = draw; draw();
+  function drawNote() {
+    var C = FEEDBACK.conditions[AG.cond], t = "";
+    if (AG.cond === "removed") t = "Physics removed: round 2 shows each agent its own simulated scores. Only Gemini Hydrogen 4 improved (+" + C.gemini.gain_mean.toFixed(3) + ", 3 of 3 runs), by fitting the scores as a function; Claude Opus 5.5 spent points on one-variable probes (" + sgn(C.claude.gain_mean) + ") and Astra 6.2 mostly stayed near its round-1 designs (" + sgn(C.gpt.gain_mean) + "; 63% of its round-2 points lie within 0.05 of a round-1 point).";
+    else t = "Physics named: round 2 shows each agent its own simulated scores. Gemini Hydrogen 4 (" + sgn(C.gemini.gain_mean) + ") and Claude Opus 5.5 (" + sgn(C.claude.gain_mean) + ") gain in 3 of 3 runs (Claude's mean is dominated by one run); Astra 6.2 does not (" + sgn(C.gpt.gain_mean) + "). The explanation in the paper (Gemini fits the scores, Claude probes one variable at a time, Astra stays near round 1) was read from the physics-removed replies.";
+    $("fb-note").textContent = t;
+  }
+  function drawAll() {
+    ["removed", "named"].forEach(function (k) { $("fb-cond-" + k).setAttribute("aria-pressed", k === AG.cond); }); order.forEach(function (k) { $("ag-tabs-" + k).setAttribute("aria-pressed", k === AG.key); });
+    drawSlope(); drawScatter(); drawNote();
+  }
+  AG.draw = drawAll; drawAll();
 })();
 
 window.addEventListener("resize", function () { renderWatch(); drawFront(); drawArm(); renderCost(); renderAI(); if (AG.draw) AG.draw(); });

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robot-Arm Design Benchmark</title>
-<meta name="description" content="A matched-budget benchmark of Bayesian optimization, surrogate-assisted evolution and LLM designers for robot-arm design in MuJoCo.">
+<meta name="description" content="A matched-budget benchmark of Bayesian optimization, surrogate-assisted evolution and AI agents for robot-arm design in MuJoCo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
 <style>
 /* VOICE: a research project page, calm and exact, like a good paper's companion site.
    IDEA: an engineering report page; each result is a figure you can operate.
    PICTURE: the MuJoCo arm reaching its targets, at the top.
-   COLOUR/TYPE: white ground, ink #141a24, blue #2a6fdb for model-based, grey #555 for the GA, red #c0392b for worse; Source Serif 4 titles, Inter text.
+   COLOR/TYPE: white ground, ink #141a24, blue #2a6fdb for model-based, gray #555 for the GA, red #c0392b for worse; Source Serif 4 titles, Inter text.
    LAYOUT: one 1040px column, figures full width, controls above each chart. */
 :root{color-scheme:light;--bg:#fff;--ink:#141a24;--mute:#5a6372;--line:#e2e6ec;--soft:#f5f7fa;--blue:#2a6fdb;--dblue:#1f3f8f;--lblue:#7fb0f0;--grey:#555;--red:#c0392b;--purple:#6a3d9a;--green:#1e8e4e}
 *{box-sizing:border-box;min-width:0}
@@ -38,6 +38,14 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-weight:600}
 .scroll{overflow-x:auto}
+.cite{text-decoration:none;font-size:.92em}
+.tk{margin:6px 0 0;padding-left:20px}
+.tk li{margin:4px 0;max-width:72ch}
+ol.refs{padding-left:0;list-style:none;font-size:14px;margin:0}
+ol.refs li{margin:6px 0;max-width:80ch;scroll-margin-top:12px}
+ol.refs li:target{background:var(--soft)}
+.rt{font-weight:600}
+table.regime th:first-child{min-width:104px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -57,7 +65,7 @@ a.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
 </style>
 <header class="wrap">
   <div class="kicker">MIT 2.156 · AI and ML for Engineering Design · Final project, December 2026</div>
-  <h1>A Matched-Budget Benchmark of Bayesian Optimization, Surrogate-Assisted Evolution and LLM Designers for Robot-Arm Design</h1>
+  <h1>A Matched-Budget Benchmark of Bayesian Optimization, Surrogate-Assisted Evolution and AI Agents for Robot-Arm Design</h1>
   <div class="authors">Diana Nam</div>
   <div class="small">Massachusetts Institute of Technology</div>
   <nav class="links" aria-label="Project links">
@@ -71,25 +79,35 @@ a.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
   <div class="hero">
     <video src="assets/arm_demo.mp4" poster="assets/hero.jpg" autoplay muted loop playsinline controls aria-label="MuJoCo simulation of a designed arm carrying 1 kg through its targets"></video>
     <div>
-      <p class="tldr">Every candidate arm costs one physics simulation. With the <b>same number of simulations</b>, when does a learned surrogate (Bayesian optimisation) beat a well-tuned genetic algorithm, and when does it only add overhead?</p>
-      <p class="tldr" style="font-size:16px">Short answer: only on small, smooth design spaces with simulators slower than about a second. On 22 variables, plain BO loses until feasibility is modelled separately.</p>
+      <p class="tldr">Every candidate arm costs one physics simulation. With the <b>same number of simulations</b>, when does a learned surrogate (Bayesian optimization) outperform a well-tuned genetic algorithm, and when does it only add overhead?</p>
+      <p class="tldr" style="font-size:16px">Short answer: only on small, smooth design spaces with simulators slower than about a second. On 22 variables, plain BO loses until feasibility is modeled separately.</p>
     </div>
   </div>
 </header>
 
 <section class="wrap" id="abstract">
   <h2>Abstract</h2>
-  <p>Which search method should an engineer use when every design costs a simulation, and how far can it be trusted? We compare random search, a tuned genetic algorithm (GA), Bayesian optimisation (BO) and a surrogate-assisted GA under equal simulation budgets on four MuJoCo robot-arm sizing tasks with 5 to 22 variables. BO beats the GA only on the 5-variable task, and saves wall-clock only when a simulation costs over about 1 s. On the 22-variable task off-the-shelf BO is worse than the GA; fitting its surrogate on valid designs only cut its gap by 47% and put it ahead of the GA. The surrogate-assisted GA was never worse. Surrogate fronts kept only 62–73% of their predicted quality on the 12-variable task, and weighted conformal intervals regained coverage partly by becoming unbounded. In an exploratory study, three LLM-based AI agents gave strong first designs, but only one improved from feedback.</p>
+  <p>Which search method should an engineer use when every design costs a simulation, and how far can it be trusted? We compare random search, a tuned genetic algorithm (GA), Bayesian optimization (BO) and a surrogate-assisted GA under equal simulation budgets on four MuJoCo [<a class="cite" href="#ref1">1</a>] robot-arm sizing tasks with 5 to 22 variables. BO outperforms the GA only on the 5-variable task, and saves wall-clock only when a simulation costs over about 1 s. On the 22-variable task off-the-shelf BO is worse than the GA; fitting its surrogate on valid designs only cut its gap by 47% and put it ahead of the GA. The surrogate-assisted GA was never worse. Surrogate fronts kept only 62–73% of their predicted quality on the 12-variable task, and weighted conformal intervals regained coverage partly by becoming unbounded. In an exploratory study, three AI agents (Claude Opus 5.5, Astra 6.2 and Gemini Hydrogen 4) gave strong first designs, but only one improved from feedback.</p>
+</section>
+
+<section class="wrap" id="takeaways">
+  <h2>Takeaways</h2>
+  <div class="take"><ul class="tk">
+    <li>A surrogate-assisted GA is a reliable default choice.</li>
+    <li>Bayesian optimization is most useful for small, smooth problems with simulations longer than about 1 s.</li>
+    <li>When some designs are invalid, a separate feasibility model works better than a penalty score.</li>
+    <li>Re-evaluate noisy or predicted fronts before comparing methods, and use AI agents mainly for initial designs.</li>
+  </ul></div>
 </section>
 
 <section class="wrap" id="overview">
   <h2>The problem in one picture</h2>
   <img src="assets/overview.jpg" alt="A found arm in MuJoCo next to the loop: propose a design, simulate it, score three objectives, choose the next design" loading="lazy" width="1800" height="678">
   <h3>What a design is</h3>
-  <img src="assets/anatomy.jpg" alt="Labelled render of an easy-task arm: base position, three link lengths, tube width, 1 kg payload, tip sag" loading="lazy" width="1800" height="494">
-  <p class="cap">Easy task: five numbers set the base position, three link lengths and the tube width. Objectives, all minimised: share of 30 targets missed, peak joint torque on a 1 kg reaching tour, and tip sag.</p>
+  <img src="assets/anatomy.jpg" alt="Labeled render of an easy-task arm: base position, three link lengths, tube width, 1 kg payload, tip deflection" loading="lazy" width="1800" height="494">
+  <p class="cap">Easy task: five numbers set the base position, three link lengths and the tube width. Objectives, all minimized: share of 30 targets missed, peak joint torque on a 1 kg reaching tour, and tip deflection.</p>
   <h3>Four tasks</h3>
-  <img src="assets/tasks.jpg" alt="Design variables, reaching 30 targets, holding 1 kg level, and the medium task with an obstacle" loading="lazy" width="1400" height="300">
+  <img src="assets/tasks.jpg" alt="Design variables, reaching 30 targets, holding 1 kg level, and the medium task with an obstacle" loading="lazy" width="1800" height="386">
   <div class="scroll" style="margin-top:12px"><table>
     <thead><tr><th>Task</th><th>Variables</th><th>Adds</th><th style="text-align:right">ms per sim</th></tr></thead>
     <tbody>
@@ -99,14 +117,14 @@ a.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
       <tr><td>Gripper</td><td>arm + gripper</td><td>noisy grasps (8 trials per design)</td><td style="text-align:right">138</td></tr>
     </tbody></table></div>
   <h3>Protocol</h3>
-  <p>Methods: random search, tuned NSGA-II (48 configurations per task), GP-BO (ParEGO), surrogate-assisted NSGA-II (SA-NSGA-II), BoTorch qLogNEHVI with q=1 and q=5, and three AI agents. Every method gets the same budget of true simulations from a shared Latin-hypercube start and the same penalty for invalid designs. Tuning used seeds 100–104; results are on 10 held-out seeds, Wilcoxon tests with Holm correction against the tuned GA. Hypervolume (HV) gap is measured to a pooled reference front; lower is better.</p>
+  <p>Many search methods exist [<a class="cite" href="#ref9">9</a>]; we compare random search, tuned NSGA-II [<a class="cite" href="#ref2">2</a>, <a class="cite" href="#ref3">3</a>] (48 configurations per task), GP-BO (ParEGO), surrogate-assisted NSGA-II (SA-NSGA-II, a GA whose offspring a surrogate pre-screens), BoTorch qLogNEHVI [<a class="cite" href="#ref4">4</a>, <a class="cite" href="#ref5">5</a>] proposing q = 1 or 5 designs per round, and three AI agents. Every method gets the same budget of true simulations from a shared Latin-hypercube start and the same penalty for invalid designs. Tuning used seeds 100–104; results are on 10 held-out seeds, Wilcoxon tests with Holm correction against the tuned GA. A result is scored by the hypervolume (HV) its Pareto front dominates; higher is better. The HV gap is measured to a pooled reference front; lower is better.</p>
 </section>
 
 <section class="wrap" id="regime">
-  <h2>1 · Which method wins, by task and budget</h2>
-  <p>Each cell names the method with the lowest mean HV gap and its difference from the tuned GA (negative = better). * = Holm-significant. Red text: a method significantly worse than the GA. Gripper row: fronts re-measured with 64 trials per design.</p>
+  <h2>1 · Best method by task and budget</h2>
+  <p>Each cell: the method with the lowest mean HV gap (distance from the best known front; lower is better) and its gap relative to the GA's: −42% = 42% smaller than the GA's. * = significant (Holm-corrected Wilcoxon, 10 seeds); filled = model-based and significantly better. Red: BoTorch significantly worse than the GA. Gripper scores re-measured with 64 trials.</p>
   <div class="scroll"><table id="regime-t" class="regime"></table></div>
-  <div class="take">Model-based search clearly beats the tuned GA only on the 5-variable task. On 22 variables, GP-based methods are significantly worse.</div>
+  <div class="take">Large, consistent gains only on the 5-variable task; SA-NSGA-II was never significantly worse than the GA.</div>
 </section>
 
 <section class="wrap" id="curves">
@@ -130,37 +148,37 @@ a.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
 <section class="wrap" id="why">
   <h2>4 · Why BO fails on 22 variables, and a fix</h2>
   <img src="assets/why.jpg" alt="BoTorch's advantage over the GA against GP held-out error; spatial's error drops from 0.25 to 0.07 when invalid designs are excluded" loading="lazy" width="1800" height="765">
-  <p class="cap">BoTorch's edge is largest where a GP predicts well. Spatial's large GP error is mostly the cliff at invalid designs, which get a penalty score.</p>
-  <h3>Modelling feasibility separately</h3>
-  <p>A GP classifier weights the acquisition, and the objective GPs are fitted on valid designs only. Choose a budget:</p>
+  <p class="cap">BoTorch's edge is largest where a GP predicts well. Spatial's large GP error is mostly the discontinuity at invalid designs, which get a penalty score.</p>
+  <h3>Modeling feasibility separately</h3>
+  <p>Modeling feasibility separately, as in constrained Bayesian optimization [<a class="cite" href="#ref6">6</a>, <a class="cite" href="#ref7">7</a>], largely resolves this. A GP classifier weights the acquisition, and the objective GPs are fitted on valid designs only. Choose a budget:</p>
   <div class="ctl" id="fe-tabs" role="group" aria-label="Budget"></div>
   <div class="fig" id="fe-fig" style="height:300px"></div>
   <p class="cap">Spatial task, HV gap (lower is better), mean and 95% CI. 10 seeds; trust-region version 5 seeds (exploratory).</p>
-  <div class="take">At 200 simulations the gap fell from 0.230 to 0.123 (better on 10/10 seeds) and moved BoTorch ahead of the GA (8/10 seeds). Without the classifier, 2 of 10 seeds stalled on invalid designs.</div>
+  <div class="take">At 200 simulations the gap fell from 0.230 to 0.123 (better on 10/10 seeds) and moved BoTorch ahead of the GA (8/10 seeds). Without the classifier, 2 of 10 seeds stagnated on invalid designs.</div>
 </section>
 
 <section class="wrap" id="trust">
   <h2>5 · How far can a surrogate be trusted?</h2>
-  <p>Coverage of nominal 90% intervals on random held-out designs and on the designs each optimiser chose (200 training designs, 10 seeds).</p>
+  <p>Coverage of nominal 90% intervals on random held-out designs and on the designs each optimizer chose (200 training designs, 10 seeds).</p>
   <div class="ctl" id="c3-tabs" role="group" aria-label="Task and model"></div>
   <div class="fig" id="c3-fig" style="height:320px"></div>
   <p class="cap" id="c3-cap"></p>
-  <div class="take">The raw deep ensemble is over-confident (0.50–0.61 coverage). Conformal intervals restore about 90%, but on medium 14–20% of weighted intervals are unbounded: a signal to re-simulate, not a tight error bar. Fronts chosen on the surrogate kept only 62–73% of their predicted HV on medium.</div>
+  <div class="take">Nominal 90% intervals from a raw deep ensemble cover only 0.50–0.61. Conformal calibration on held-out designs, weighted for the optimizer's shift [<a class="cite" href="#ref8">8</a>], restores coverage, but on medium 14–20% of weighted intervals are unbounded: a signal to re-simulate, not a tight error bar. Fronts chosen on the surrogate kept only 62–73% of their predicted HV on medium.</div>
 </section>
 
 <section class="wrap" id="agents">
   <h2>6 · Can AI agents design arms? <span class="small" style="font-family:Inter">exploratory</span></h2>
-  <p>Round-1 designs from three off-the-shelf AI agents for the easy task, 20 designs each, scored in MuJoCo. "Physics given" names the robot-arm problem; "removed" anonymises the variables. 3 runs per condition; settings not controlled, so not exactly replicable.</p>
+  <p>Three off-the-shelf AI agents (Claude Opus 5.5, Astra 6.2 and Gemini Hydrogen 4), each proposing 20 designs per round, 3 runs per condition, scored in MuJoCo; round 1 on the easy task is shown. "Physics given" names the robot-arm problem; "removed" anonymizes the variables. When the prompt omitted the task's physics, all performed at random-search level. Settings not controlled, so not exactly replicable.</p>
   <div class="fig" id="ai-fig" style="height:300px"></div>
-  <img src="assets/agents.jpg" alt="Three arms rendered side by side: the design closest to the ideal point from the median run of Claude, GPT and Gemini, with targets reached, peak torque and sag under each" loading="lazy" width="1800" height="840" style="margin-top:14px">
+  <img src="assets/agents.jpg" alt="Three arms rendered side by side: the design closest to the ideal point from the median run of Claude Opus 5.5, Astra 6.2 and Gemini Hydrogen 4, with targets reached, peak torque and tip deflection under each" loading="lazy" width="1800" height="840" style="margin-top:14px">
   <p class="small">The design each AI agent proposed that is closest to the ideal point, from its median-hypervolume run of three (easy task, physics named), drawn with the same render model as the other figures. Exploratory: 3 runs per condition, settings not controlled.</p>
-  <div class="take">With the physics named, Gemini (0.92) and Claude (0.85) start well above random designs (0.66). Without it, all fall to random level. Only one agent improved from feedback: useful as a first guess, not as the optimiser.</div>
+  <div class="take">With the physics named, Gemini Hydrogen 4 (0.92) and Claude Opus 5.5 (0.85) start well above random designs (0.66). Without it, all fall to random level. Only one agent improved from feedback: useful as a first guess, not as the optimizer.</div>
 </section>
 
 <section class="wrap" id="arms">
   <h2>7 · What the search returns: real arms</h2>
   <img src="assets/tradeoff.jpg" alt="Three arms from the same BoTorch front: reach everything, compromise, least torque" loading="lazy" width="1800" height="710">
-  <p class="cap">Three arms from BoTorch's front on the easy task (green = reached, red = missed). Longer links reach more targets but need more torque and sag more.</p>
+  <p class="cap">Three arms from BoTorch's front on the easy task (green = reached, red = missed). Longer links reach more targets but need more torque and deflect more.</p>
   <h3>Explore them in 3D</h3>
   <p>The <a href="demo/viewer3d/">3D viewer</a> replays MuJoCo states of saved designs in your browser (rotate, zoom, scrub). The <a href="demo/">interactive demo</a> lets you watch two methods search side by side.</p>
 </section>
@@ -168,12 +186,12 @@ a.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
 <section class="wrap" id="guide">
   <h2>8 · Which method should a designer use?</h2>
   <img src="assets/decision.jpg" alt="Decision chart from design space to recommended method, with AI agents as a starting point on any branch" loading="lazy" width="1540" height="840">
-  <div class="take">Default to a surrogate-assisted GA. Use BoTorch for small, smooth design spaces with simulations over a second, and model feasibility separately instead of penalising invalid designs.</div>
+  <div class="take">Default to a surrogate-assisted GA. Use BoTorch for small, smooth design spaces with simulations over a second, and model feasibility separately instead of penalizing invalid designs.</div>
 </section>
 
 <section class="wrap" id="limits">
   <h2>Limitations</h2>
-  <p>Quasi-static sizing of serial arms with fixed inverse kinematics and trajectory; beam-model sag not validated on hardware; four tasks analysed on one instance each; the reference front is pooled from the methods studied; BO used off the shelf, and the GA had more tuning; wall-clock from one isolated run per cell on one GPU machine; the AI-agent study is exploratory (3 runs per condition).</p>
+  <p>Quasi-static sizing of serial arms with fixed inverse kinematics and trajectory; beam-model tip deflection not validated on hardware; four tasks analyzed on one instance each; the reference front is pooled from the methods studied; BO used off the shelf, and the GA had more tuning; wall-clock from one isolated run per cell on one GPU machine; the AI-agent study is exploratory (3 runs per condition).</p>
 </section>
 
 <section class="wrap" id="code">
@@ -186,11 +204,26 @@ a.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
   <h2>BibTeX</h2>
   <div style="position:relative"><pre id="bib" style="background:var(--soft);padding:16px;border-radius:6px;overflow-x:auto;font-size:13px">@misc{nam2026robotarm,
   title  = {A Matched-Budget Benchmark of Bayesian Optimization, Surrogate-Assisted
-            Evolution and LLM Designers for Robot-Arm Design},
+            Evolution and AI Agents for Robot-Arm Design},
   author = {Nam, Diana},
   year   = {2026},
   note   = {MIT 2.156 final project}
 }</pre><button class="chip" id="bib-copy" style="position:absolute;top:8px;right:8px">Copy</button></div>
+</section>
+
+<section class="wrap" id="references">
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">[1] Todorov et al., "MuJoCo: a physics engine for model-based control," IROS 2012.</li>
+    <li id="ref2">[2] Deb et al., "A fast and elitist multiobjective genetic algorithm: NSGA-II," IEEE Trans. Evol. Comput. 2002.</li>
+    <li id="ref3">[3] Blank and Deb, "pymoo: multi-objective optimization in Python," IEEE Access 2020.</li>
+    <li id="ref4">[4] Balandat et al., "BoTorch: a framework for efficient Monte-Carlo Bayesian optimization," NeurIPS 2020.</li>
+    <li id="ref5">[5] Daulton et al., "Parallel Bayesian optimization of multiple noisy objectives with expected hypervolume improvement," NeurIPS 2021.</li>
+    <li id="ref6">[6] Gardner et al., "Bayesian optimization with inequality constraints," ICML 2014.</li>
+    <li id="ref7">[7] Gelbart et al., "Bayesian optimization with unknown constraints," UAI 2014.</li>
+    <li id="ref8">[8] Tibshirani et al., "Conformal prediction under covariate shift," NeurIPS 2019.</li>
+    <li id="ref9">[9] Fay et al., "House of Dextra: cross-embodied co-design for dexterous hands," ICLR 2026.</li>
+  </ol>
 </section>
 
 <footer class="wrap small" style="padding:24px 0 48px;border-top:1px solid var(--line)">Diana Nam · MIT 2.156, Fall 2026. Figures and numbers are from the paper's results (10 test seeds); no new experiments were run for this page.</footer>
@@ -211,18 +244,19 @@ function svgOf(fig){ const W=fig.clientWidth, H=fig.clientHeight; return {W,H,na
 const nice = v => Math.abs(v) < 1 ? v.toFixed(2) : v.toFixed(1);
 
 // ---- 1. regime table ----
-const REG = [["easy (5)",[["BoTorch q=1","−0.084*",1],["BoTorch q=5","−0.062*",1],["BoTorch q=5","−0.049*",1],["BoTorch q=1","−0.040*",1]]],
- ["medium (12)",[["SA-NSGA-II","−0.032 n.s.",0],["BoTorch q=1","−0.023 n.s.",0],["BoTorch q=1","−0.006 n.s.",0],["BoTorch q=1","−0.008 n.s.",0,"worse: GP-BO +0.031*"]]],
- ["spatial (22)",[["SA-NSGA-II","−0.003 n.s.",0],["SA-NSGA-II","−0.033 n.s.",0,"worse: GP-BO +0.043*"],["SA-NSGA-II","−0.003 n.s.",0,"worse: GP-BO +0.103*"],["SA-NSGA-II","−0.004 n.s.",0,"worse: GP-BO +0.145*"]]],
- ["gripper (k=64)",[["SA-NSGA-II","−0.061*",1],["SA-NSGA-II","−0.040 n.s.",0],["BoTorch q=5","−0.005 n.s.",0],["random search best","",2]]]];
-const bg = ["#e3edfb","#a9c8f2","#f4cfc9"];
+const REG = [
+ ["Easy",   "planar arm (3 links)",       [["BoTorch q=1","−42%*",1],["BoTorch q=5","−47%*",1],["BoTorch q=5","−49%*",1],["BoTorch q=1","−56%*",1]]],
+ ["Medium", "2–5-link arm, obstacle",     [["SA-NSGA-II","−12%",0],["BoTorch q=1","−12%",0],["BoTorch q=1","−5%",0],["BoTorch q=1","−11%",0]]],
+ ["Spatial","full 3D arm with wrist",     [["SA-NSGA-II","−1%",0],["SA-NSGA-II","−13%",0],["SA-NSGA-II","−2%",0,"BoTorch +35%*"],["SA-NSGA-II","−4%",0,"BoTorch +83%*"]]],
+ ["Gripper","gripper added, noisy score", [["SA-NSGA-II","−51%*",1],["SA-NSGA-II","−46%",0],["BoTorch q=5","−5%",0],["random","−48%*",2]]]];
+const bg = ["transparent","#a9c8f2","#e6e8ec"];   // 0 none, 1 model-based and significantly better, 2 random search (not model-based)
 document.getElementById("regime-t").innerHTML = "<thead><tr><th>Task</th>"+[50,100,200,500].map(b=>`<th>${b} sims</th>`).join("")+"</tr></thead><tbody>"+
-  REG.map(([t,cells])=>`<tr><th>${esc(t)}</th>`+cells.map(c=>`<td style="background:${bg[c[2]]}"><b>${esc(c[0])}</b><br>${esc(c[1])}${c[3]?`<br><span style="color:var(--red)">${esc(c[3])}</span>`:""}</td>`).join("")+"</tr>").join("")+"</tbody>";
+  REG.map(([t,d,cells])=>`<tr><th><b>${esc(t)}</b><br><span class="small" style="font-weight:400">${esc(d)}</span></th>`+cells.map(c=>`<td style="background:${bg[c[2]]}"><b>${esc(c[0])}</b><br>${esc(c[1])}${c[3]?`<br><span style="color:var(--red)">${esc(c[3])}</span>`:""}</td>`).join("")+"</tr>").join("")+"</tbody>";
 
 // ---- 2. curves ----
 const TASKN = {easy_mj:"Easy (5)", medium_mj:"Medium (12)", spatial:"Spatial (22)"};
-const TAKE = {easy_mj:"Easy: BoTorch beats the tuned GA at every budget (10 of 10 seeds) and reaches the GA's 200-simulation quality after about 63 simulations.",
-  medium_mj:"Medium: no method beats the tuned GA significantly; BoTorch's small lead (0.118 vs 0.124 at 200) is within noise.",
+const TAKE = {easy_mj:"Easy: BoTorch outperforms the tuned GA at every budget (10 of 10 seeds) and reaches the GA's 200-simulation quality after about 63 simulations.",
+  medium_mj:"Medium: no method significantly outperforms the tuned GA; BoTorch's small lead (0.118 vs 0.124 at 200) is within noise.",
   spatial:"Spatial: plain BoTorch is worse than the tuned GA (0.230 vs 0.170 at 200); with a feasibility model it is better (0.123)."};
 let cvTask = "easy_mj";
 function drawCurves(){
@@ -261,8 +295,8 @@ function drawXO(){
   document.getElementById("xo-bars").innerHTML = out.map(o=>o.never?`<div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;margin:6px 0"><span class="small">${esc(o.n)}</span><span class="small" style="color:var(--red)">never reaches the GA's quality in 200 simulations</span></div>`:
     `<div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;margin:6px 0"><span class="small">${esc(o.n)}</span><div style="display:flex;align-items:center;gap:8px"><div style="height:22px;border-radius:3px;background:${o.col};width:${Math.max(2,100*(lg(o.t)-lo)/(hi-lo))}%;${o===best?"outline:2px solid #141a24":""}"></div><span class="small" style="white-space:nowrap">${fmt(o.t)}${o===best?" · fastest":""}</span></div></div>`).join("") + `<div class="small">Bar length on a log scale.</div>`;
   const bt=out.find(o=>o.n==="BoTorch q=1"), gaT=out[0].t;
-  document.getElementById("xo-take").textContent = bt.never ? `${TASKN[xoTask]}: BoTorch never reaches the tuned GA's 200-simulation quality, so it never pays off here. Fastest at ${fmt(c)} per simulation: ${best.n}.`
-    : `At ${fmt(c)} per simulation BoTorch q=1 needs ${fmt(bt.t)} vs ${fmt(gaT)} for the tuned GA. Fastest: ${best.n}. BoTorch q=1 pays off above about ${fmt(rows.find(x=>x.method==="BoTorch q=1").cstar)} per simulation.`;
+  document.getElementById("xo-take").textContent = bt.never ? `${TASKN[xoTask]}: BoTorch never reaches the tuned GA's 200-simulation quality, so it never breaks even here. Fastest at ${fmt(c)} per simulation: ${best.n}.`
+    : `At ${fmt(c)} per simulation BoTorch q=1 needs ${fmt(bt.t)} vs ${fmt(gaT)} for the tuned GA. Fastest: ${best.n}. BoTorch q=1 breaks even above about ${fmt(rows.find(x=>x.method==="BoTorch q=1").cstar)} per simulation.`;
 }
 tabs("xo-tabs", Object.entries(TASKN), xoTask, k=>{xoTask=k; drawXO();});
 document.getElementById("xo-s").oninput = drawXO;
@@ -299,8 +333,8 @@ tabs("c3-tabs", [["easy_mj|GP","Easy · GP"],["medium_mj|GP","Medium · GP"],["e
 
 // ---- 6. AI agents dot plot ----
 function drawAI(){
-  const fig=document.getElementById("ai-fig"), {W,narrow}=svgOf(fig), L=narrow?100:170, R=16, rh=40, rowsK=[["claude","named"],["claude","obfuscated"],["gpt","named"],["gpt","obfuscated"],["gemini","named"],["gemini","obfuscated"]];
-  const NAMES={claude:"Claude",gpt:"GPT",gemini:"Gemini"}, H=rowsK.length*rh+34, x0=0.55, x1=1.0, X=v=>L+(W-L-R)*(v-x0)/(x1-x0), rnd=S.llm.random;
+  const fig=document.getElementById("ai-fig"), {W,narrow}=svgOf(fig), L=narrow?118:176, R=16, rh=40, rowsK=[["claude","named"],["claude","obfuscated"],["gpt","named"],["gpt","obfuscated"],["gemini","named"],["gemini","obfuscated"]];
+  const NAMES={claude:"Opus 5.5",gpt:"Astra 6.2",gemini:"Hydrogen 4"}, H=rowsK.length*rh+34, x0=0.55, x1=1.0, X=v=>L+(W-L-R)*(v-x0)/(x1-x0), rnd=S.llm.random;
   let s=`<svg viewBox="0 0 ${W} ${H}" style="height:${H}px" role="img" aria-label="Round-1 hypervolume per AI agent run">`;
   s+=`<rect x="${X(rnd.mean-rnd.ci95)}" y="0" width="${X(rnd.mean+rnd.ci95)-X(rnd.mean-rnd.ci95)}" height="${rowsK.length*rh}" fill="#eee"/><line x1="${X(rnd.mean)}" x2="${X(rnd.mean)}" y1="0" y2="${rowsK.length*rh}" stroke="#777"/><text x="${X(rnd.mean)+4}" y="12" font-size="11" fill="#5a6372">random</text>`;
   [0.6,0.7,0.8,0.9,1.0].forEach(v=>{s+=`<text x="${X(v)}" y="${rowsK.length*rh+16}" text-anchor="middle" font-size="12" fill="#5a6372">${v.toFixed(1)}</text>`;});
